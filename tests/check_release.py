@@ -256,6 +256,8 @@ def check_spending(master, wide):
     check_population()
     from check_requirements import run as check_requirements
     check_requirements()
+    from check_gaps import run as check_gaps
+    check_gaps()
 
 
 if __name__ == '__main__':

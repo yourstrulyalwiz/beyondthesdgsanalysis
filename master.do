@@ -1,5 +1,5 @@
 /*******************************************************************************
- Beyond the SDGs  |  Spending, GDP, population and service requirements
+ Beyond the SDGs  |  Spending, GDP, population, requirements and WSS gaps
  Master run file  |  25 December 2026  |  Stata 16 or later
 
  From the extracted project folder, run     do master.do
@@ -10,6 +10,7 @@
  file and the original growth inputs. Phase 3 annualizes GDP and spending.
  Phase 4 merges the country outputs, annual UN population and sample flags.
  Phase 5 replicates the original costs and annualizes two revised scenarios.
+ Phase 6 decomposes requirements and compares annual spending and costs.
  Any failed check stops the run in its own phase.
  Check PROJECT.md for the source versions. No external packages required.
 *******************************************************************************/
@@ -32,6 +33,11 @@ confirm file "`root'/02_dofiles/05a_extract_requirements.do"
 confirm file "`root'/02_dofiles/05b_replicate_requirements.do"
 confirm file "`root'/02_dofiles/05c_annualize_requirements.do"
 confirm file "`root'/02_dofiles/05d_merge_validate.do"
+confirm file "`root'/02_dofiles/06a_decompose_requirements.do"
+confirm file "`root'/02_dofiles/06b_lifecycle_costs.do"
+confirm file "`root'/02_dofiles/06c_normalize_indicators.do"
+confirm file "`root'/02_dofiles/06d_spending_gaps.do"
+confirm file "`root'/02_dofiles/06e_validate_export.do"
 capture mkdir "`root'/03_intermediate"
 capture mkdir "`root'/04_outputs"
 capture mkdir "`root'/06_logs"
@@ -91,6 +97,20 @@ if `rc' == 0 {
     }
     local rc = _rc
     if `rc' != 0 display as error "Run stopped. See 06_logs/stage5.log for the failed step."
+    log close `runlog'
+}
+if `rc' == 0 {
+    log using "`root'/06_logs/stage6.log", name(`runlog') text replace
+    capture noisily {
+        display as text "Stage 6    Cost components, denominators and annual WSS spending gaps"
+        do "`root'/02_dofiles/06a_decompose_requirements.do" "`root'"
+        do "`root'/02_dofiles/06b_lifecycle_costs.do" "`root'"
+        do "`root'/02_dofiles/06c_normalize_indicators.do" "`root'"
+        do "`root'/02_dofiles/06d_spending_gaps.do" "`root'"
+        do "`root'/02_dofiles/06e_validate_export.do" "`root'"
+    }
+    local rc = _rc
+    if `rc' != 0 display as error "Run stopped. See 06_logs/stage6.log for the failed step."
     log close `runlog'
 }
 restore

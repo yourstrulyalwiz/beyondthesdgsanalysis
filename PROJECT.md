@@ -1,6 +1,6 @@
 # Beyond the SDGs
 
-The project combines 2025 spending, annual GDP projections, equivalent annual water and WSS spending, UN population and spending requirements in one [consolidated master](03_intermediate/05_master_requirements.dta). Each country file has one row per ISO3. See [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) for GDP, [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) for spending, [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) for population and reporting samples and [Brief 05](05_documentation/Brief_05_Spending_Requirements.pdf) for equivalent annual requirements.
+The project combines 2025 spending, annual GDP projections, equivalent annual water and WSS spending, UN population, spending requirements and WSS gaps in one [consolidated master](03_intermediate/06_master_gaps.dta). Each country file has one row per ISO3. See [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) for GDP, [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) for spending, [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) for population and reporting samples, [Brief 05](05_documentation/Brief_05_Spending_Requirements.pdf) for equivalent annual requirements and [Brief 06](05_documentation/Brief_06_Spending_Gaps.pdf) for WSS gaps.
 
 ## Phase 1. Water and sanitation spending in 2025
 
@@ -13,7 +13,7 @@ The output is [country_master.dta](03_intermediate/country_master.dta). See the 
 1. Extract the full folder. Keep all four files in `01_raw` and the original `Global WASH Cost Estimates, 08Dec2026.xlsx` at the repository root.
 2. Open `Beyond_SDGs.stpr` in Stata to browse the project. Set the working directory to the folder containing `master.do`.
 3. Run `do master.do` in Stata 16 or later. The scripts use built-in commands.
-4. Check `06_logs/stage1.log`, `06_logs/stage2.log`, `06_logs/stage3.log`, `06_logs/stage4.log` and `06_logs/stage5.log`. After saving your work, use `use "03_intermediate/05_master_requirements.dta", clear` to open the Phase 5 master.
+4. Check `06_logs/stage1.log`, `06_logs/stage2.log`, `06_logs/stage3.log`, `06_logs/stage4.log`, `06_logs/stage5.log` and `06_logs/stage6.log`. After saving your work, use `use "03_intermediate/06_master_gaps.dta", clear` to open the Phase 6 master.
 
 You can also run the master from another working directory. Supply the folder containing the master as the argument, for example `do "D:/Beyond_SDGs/master.do" "D:/Beyond_SDGs"`.
 
@@ -21,7 +21,7 @@ You can also run the master from another working directory. Supply the folder co
 
 | Order | Script | Role |
 |---|---|---|
-| Start | [master.do](master.do) | Checks paths, runs all five phases, maintains separate logs and restores the previously open dataset. |
+| Start | [master.do](master.do) | Checks paths, runs all six phases, maintains separate logs and restores the previously open dataset. |
 | 1A | [01a_merge_inputs.do](02_dofiles/01a_merge_inputs.do) | Selects the 18 spending shares and supporting fields. Reads the master classifications and GDP. Checks each ISO3 and joins the two sources one to one. |
 | 1B | [01b_rebuild_levels.do](02_dofiles/01b_rebuild_levels.do) | Rebuilds all 18 dollar amounts, derives sample membership and labels the retained variables. |
 | 1C | [01c_validate_baseline.do](02_dofiles/01c_validate_baseline.do) | Tests coverage, source codes, missing values, zeros, conversion to dollars, bounds and the identity between total and component spending. |
@@ -32,8 +32,13 @@ You can also run the master from another working directory. Supply the folder co
 | 5B | [05b_replicate_requirements.do](02_dofiles/05b_replicate_requirements.do) | Reconciles all 144 annual components per economy and the six WASH totals with the workbook. |
 | 5C | [05c_annualize_requirements.do](02_dofiles/05c_annualize_requirements.do) | Rebuilds costs from service inputs and calculates the F01 estimates and separate F14 sensitivity. |
 | 5D | [05d_merge_validate.do](02_dofiles/05d_merge_validate.do) | Merges costs one to one by ISO3, checks accounting identities and earlier fields and exports the audit. |
+| 6A | [06a_decompose_requirements.do](02_dofiles/06a_decompose_requirements.do) | Recover costs before support. |
+| 6B | [06b_lifecycle_costs.do](02_dofiles/06b_lifecycle_costs.do) | Construct annual expansion, renewal, operating and support measures. |
+| 6C | [06c_normalize_indicators.do](02_dofiles/06c_normalize_indicators.do) | Calculate population denominators and per capita and GDP measures. |
+| 6D | [06d_spending_gaps.do](02_dofiles/06d_spending_gaps.do) | Calculate national gaps, shortfalls, offsets and financing coverage. |
+| 6E | [06e_validate_export.do](02_dofiles/06e_validate_export.do) | Check country estimates and export matched and subgroup tables. |
 
-Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Phase 4 reads the three earlier country outputs, UN workbooks and both December rosters. Phase 5 reads the population master and the 8 December workbook. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
+Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Phase 4 reads the three earlier country outputs, UN workbooks and both December rosters. Phase 5 reads the population master and the 8 December workbook. Phase 6 reads the Phase 5 master and parameter extraction. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
 
 ## Phase 1 input decisions
 
@@ -240,7 +245,7 @@ Run `python tests/check_release.py` for all five phases or `python tests/check_p
 
 ## Phase 5. Equivalent annual spending requirements
 
-[Brief 05](05_documentation/Brief_05_Spending_Requirements.pdf) provides both the results and a six-year example. The [editable brief](05_documentation/Brief_05_Spending_Requirements.docx) includes the source and output links. This phase calculates requirements. Spending gaps, GDP shares of requirements and per capita estimates are reserved for Phase 6.
+[Brief 05](05_documentation/Brief_05_Spending_Requirements.pdf) provides both the results and a six-year example. The [editable brief](05_documentation/Brief_05_Spending_Requirements.docx) includes the source and output links. This phase calculates requirements. Phase 6 adds spending gaps, GDP shares and per capita estimates.
 
 ### Rebuild only Phase 5
 
@@ -319,3 +324,77 @@ Retain the 12 coverage inversions in nine economies. Seven of those economies ar
 Two items await clarification from Guy. The rural maintenance calculation in `Coverage & Cost Data` uses `GH = GC − FX + GG` with the full maintenance allowance. The urban sewerage calculation retains `HN = HP − HK` embedded in the urban rate. The project preserves both formulas and records the questions in Brief 05.
 
 With Phase 4 available, `python tools/build_phase5.py` regenerates the three Stata files, the four results CSVs and the dictionary. The [independent check](tests/check_requirements.py) reads workbook formulas and calculates the progressive profile using cohorts. Run `python tests/check_requirements.py` for this phase or `python tests/check_release.py` for all five. The [release record](06_logs/release_checks.txt) covers the Python build. Native Stata execution remains unverified.
+
+## Phase 6. Annual spending gaps
+
+[Brief 06](05_documentation/Brief_06_Spending_Gaps.pdf) and the [editable version](05_documentation/Brief_06_Spending_Gaps.docx) cover interpretation and the assumptions to review. The numbers are equivalent annual amounts in 2025 USD. Retain the 5% real discount rate. Exclude the financing charge and climate resilience premium.
+
+### Rebuild and inspect
+
+Run `do master.do` at the project root to run the full sequence. Alternatively, with the Phase 5 master and original extraction in place, start from a fresh Stata session. The following commands replace the generated Phase 6 datasets and tables.
+
+```stata
+do "02_dofiles/06a_decompose_requirements.do"
+do "02_dofiles/06b_lifecycle_costs.do"
+do "02_dofiles/06c_normalize_indicators.do"
+do "02_dofiles/06d_spending_gaps.do"
+do "02_dofiles/06e_validate_export.do"
+
+use "03_intermediate/06_master_gaps.dta", clear
+list iso3 net_eq_basic_2030_lc_mid pos_eq_basic_2030_lc_mid if sample_gap_main & net_eq_basic_2030_lc_mid<0
+use "03_intermediate/06_req_2040_usd.dta", clear
+summarize lc_eq_sm_2040_u_wss_new lc_eq_sm_2040_u_wss_old if sample_gap_main
+```
+
+The [Python build](tools/build_phase6.py) reproduces all files and generates the dictionaries. From the project root run `python tools/build_phase6.py` and `python tests/check_release.py` with Python 3.10+, NumPy and pandas. The [independent checks](tests/check_gaps.py) work directly from Phase 5, the annual population and GDP paths, and the original spending shares. See [release checks](06_logs/release_checks.txt). Native Stata execution remains unverified.
+
+### Which file to use
+
+All Stata files have one row for each of 151 ISO3 codes. The horizon and unit files keep each individual dataset within 2,048 variables. Select columns before a join. The summary CSVs use one record per combination of reporting dimensions.
+
+| File in 03_intermediate | Fields | Purpose |
+|---|---:|---|
+| [06_master_gaps.dta](03_intermediate/06_master_gaps.dta) | 2,024 | All 1,929 Phase 5 fields, nine population denominators, two spending flags and 84 selected WSS results. [Master dictionary](05_documentation/06_gaps_dictionary.csv) |
+| [06a_base.dta](03_intermediate/06a_base.dta) | 729 | Four annual components before support for every profile, service level, deadline, location and service. |
+| `06_req_H_UNIT.dta` | 1,809 each | Three deadlines × three units. The [2030 USD file](03_intermediate/06_req_2030_usd.dta) illustrates the layout. The [detail dictionary](05_documentation/06_detail_dictionary.csv) uses the USD files as the name and order template for the two normalized companions. |
+| [06c_indicators.dta](03_intermediate/06c_indicators.dta) | 104 | Eligibility, flags, equivalent GDP, population and spending levels, shares and per capita amounts. |
+| [06_gap_detail.dta](03_intermediate/06_gap_detail.dta) | 1,256 | The 104 indicators and 72 cases × 16 results. Use this file for sensitivities and normalized component gaps. |
+
+The new calculation inputs come from [Phase 5](03_intermediate/05_master_requirements.dta) and [the parameter extraction](03_intermediate/05a_requirements_original.dta). The approved corrections are already in the Phase 5 series. Keep the original 8 December workbook in place when rebuilding Phases 1–5.
+
+### Requirements
+
+1. Begin with the revised `req_eq` and `req_prog` components. For each service and area divide investment and replacement (`cn`, `ce`) by 1.105 and operating costs (`on`, `oe`) by 1.33. The resulting `b_` fields are annual costs before support. These are already annuities. No further discounting is applied.
+2. Separate expansion (`new`) from sustaining the existing service stock (`old`). Expansion comprises new capital and the operating costs of new users. Existing service includes replacement capital and continued operations. The latter uses the 2024 served population throughout. The `all` scope combines both.
+3. For each scope, combine base CapEx and OpEx. Add 10.5% of base CapEx and 20% plus 13% of base OpEx as separate support amounts. Both operating percentages use the same base. Check that the reconstructed lifecycle total matches Phase 5. The active rates are in S3_Parameters B3:B5. No rate is applied to costs that already include support.
+4. A requirement name follows `METRIC_TIMING_PATH_H_AREA_SERVICE_SCOPE`. For example, `dc_eq_sm_2040_u_wss_old` is direct capital support on replacement for urban safely managed WSS through 2040. The same name has different units in the three companion files.
+
+| Part | Codes and meaning |
+|---|---|
+| METRIC | `bk` base capital, `bo` base operating, `base` combined, `dc` direct capital support, `do` direct operating support, `io` indirect operating support, `add` sum of the three support amounts, `ck` supported capital, `co` supported operating, `lc` lifecycle cost including support |
+| TIMING, PATH | `eq` equal or `prog` progressive O&M for newly served users. `basic` and `sm` are alternate service levels. The progressive profile changes only new O&M and the support calculated on it. |
+| H, AREA | 2030, 2040 or 2050, each starting in 2025. `r` rural, `u` urban, `n` national. |
+| SERVICE | `w` water supply, `s` sanitation, `h` hygiene, `wss` water supply plus sanitation, `wash` WSS plus hygiene. The SM sanitation increment is already in sanitation. The Phase 5 `si` fields remain in the master for inspection. |
+| UNIT in filenames | `usd` constant annual 2025 US dollars, `pc` annual 2025 US dollars per resident, `gdp` percent of equivalent annual national GDP. |
+
+### Denominators and coverage
+
+For each horizon use 6, 16 or 26 payments. Year t is counted from 1 in 2025. Set w(t) = 1.05^(−t). Equivalent population = sum of w(t) × annual UN F01 population divided by sum of w(t). This choice gives the constant per-resident annual amount whose payments across the population path have the same present value as the modeled costs. Use all residents in the selected area, including for expansion costs. F14 stays a separate Phase 5 sensitivity. A rural or urban GDP share uses national GDP and measures that area's contribution. Per capita amounts across areas cannot be added.
+
+Use the 130 reporting economies for requirements. Costs also exist for Costa Rica, outside the report. DPR Korea has costs and population but no project GDP. On the 130-economy rows, leave GDP and the GDP ratios missing and use the separate 129-economy group when GDP is required. The three country cost files per period retain the raw roster where inputs permit. The GDP files have 130 usable rows including Costa Rica. Always filter to `sample_req_main_gdp` for publication. For spending alone, 132 economies qualify. For all gap measures require `sample_gap_main == 1` (111). The remaining 19 cost-only and 21 spending-only economies have missing gap and coverage fields.
+
+### National WSS comparisons
+
+Use `MEASURE_TIMING_PATH_H_BASIS_BOUND` with `base` or `lc` and `lo`, `mid`, `hi` for the spending bound. A lower spending estimate produces the higher gap for fixed costs. The baseline uses `eq`, `lc` and `mid`. Unlike the earlier August balance convention, **positive means shortfall**. Do not compare WASH requirements or a broader water-sector spending series to WSS.
+
+- `net` equals requirements less projected WSS spending. `pos` is the positive part of each country's net gap and `off` is the magnitude of any negative part. Pool countries only after calculating both. Net gap = sum of shortfalls minus sum of offsets. Excess over a modeled benchmark says nothing about transferability.
+- `cap` subtracts capital spending from expansion and replacement capital. `rec` subtracts recurrent spending from new and existing operating costs. Include the corresponding support for the lifecycle basis. These signed supplementary results add to the signed net gap. Never add their positive parts to estimate the national shortfall. Spending has no supported allocation to location, new versus existing users or individual WASH services.
+- Each of these five measures uses annual USD by default. Suffixes `_pc` and `_gdp` give per capita values and GDP percentages. `cov` is spending as a percentage of the selected requirement. Values can exceed 100%. Aggregate ratios divide the matching sums, without averaging country percentages.
+- `zero_re_wss` identifies zero middle recurrent spending in the source. `peer_wss` marks region–income substitution for total WSS spending. Both are missing outside the spending sample. Use the original `src_ce_watersan` and `src_re_watersan` separately for component provenance.
+
+### Tables and review
+
+- [Requirements summary](04_outputs/06_requirements_summary.csv) has 1,620 rows. The three selections are `report`, `gdp` and `matched`. Each includes all ten cost measures for five services, three locations, three scopes, two profiles, two pathways and three periods. The base and lifecycle totals include per capita and GDP ratios where defined.
+- [Gap summary](04_outputs/06_gap_summary.csv) shows every combination on 111 economies. [Group gaps](04_outputs/06_group_gaps.csv) adds seven WB regions with AFE and AFW separate, three income groups, and four one-at-a-time sample exclusions. `no_china` retains 110, `no_peer_spend` 101, `no_peer_gdp` 106 and `nonzero_re` 102. The GDP sensitivity excludes any substitution through 2050 so membership stays fixed. Groups and sensitivities overlap.
+- [Country review](04_outputs/06_country_review.csv) gives flags and the selected results for each ISO3. In summaries `_bn` denotes billions, `pop_m` millions of residents, `_pc` dollars per resident, `_gdp` GDP percentage points. Country amounts stay in dollars.
+- Keep the nine matched recurrent zeros as recorded. They do not establish that operation or maintenance was absent. The nonzero sensitivity changes the sample and cannot isolate a coding effect. Review accounting comparability, especially the treatment of maintenance and renewal. Keep GH and HN unchanged pending Guy’s clarification of rural maintenance and sewerage. The 0.5 adjustments for newly served urban Basic sanitation and hygiene are the baseline pending confirmation. Hygiene affects WASH only.

@@ -1,12 +1,18 @@
-Beyond the SDGs, Phases 1 to 5. Release checks, 25 December 2026.
+Beyond the SDGs, Phases 1 to 6. Release checks, 25 December 2026.
 Python 3.12.16, pandas 2.2.3 and NumPy 2.3.5.
-Native Stata execution was unavailable. Running master.do creates stage1.log through stage5.log.
+Native Stata execution was unavailable. Running master.do creates stage1.log through stage6.log.
 
 python tools/build_phase4.py
 Two builds produced byte-identical Phase 4 Stata data, population audit, sample reconciliation and dictionary.
 
 python tools/build_phase5.py
 Two builds produced byte-identical Phase 5 Stata data, four CSV results and the dictionary.
+
+python tools/build_phase6.py
+Two builds produced byte-identical copies of the 13 Stata files, four CSV outputs and two dictionaries.
+All 19 SHA-256 checks passed. The Stata project index was read back with 83 relative links.
+Checked the sequence of the five new do-files and the input fields each stage uses.
+These are static checks. The packaged data were generated in Python.
 
 python tests/check_release.py
 Phase 1 matched 151 ISO3 codes, 18 spending shares and 18 USD series.
@@ -27,3 +33,15 @@ Phase 5 preserved all 427 prior fields for 151 economies. 131 cost rows, 20 unma
 Replayed all 15,720 discounted inputs and 18,864 annual cells. WASH reconciled with Tables 11 and 12.
 Largest original annual cell difference in USD 0.00004366. Table 35 F14 differences under USD 1,000.
 Verified all 194,535 supported amounts, both 66-row scenario exports, flags and 1,929 dictionary entries.
+Phase 6 preserved 151 economies and every Phase 5 field. Both dictionaries and country review checked.
+2030 all annual, per person and GDP country requirements and spending gap scenarios verified.
+2040 all annual, per person and GDP country requirements and spending gap scenarios verified.
+2050 all annual, per person and GDP country requirements and spending gap scenarios verified.
+Verified 7,992 matched country comparisons, 1,620 cost summaries, 72 full-sample and 1,008 group/sensitivity rows.
+All 40 unmatched rows retain missing gaps. Confirmed 9 matched recurrent zeros, 10 total-spending peer flags and 5 GDP peer flags.
+
+Additional comparison with the separately revised 8 December costing workbook
+The 130-economy equal-timing WASH results agree with 150 Table 12 totals and components.
+The maximum absolute difference was USD 0.003418. This one-time comparison used the
+25 December revision. It is separate from the automated release checks, which rely on
+the original project inputs and do not require a separate revised workbook.
