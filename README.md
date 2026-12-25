@@ -1,5 +1,7 @@
 # Beyond the SDGs
 
+**Reviewing the project?** Start with the [colleague review guide](llm%20sessions/README.md), trace decisions in the [project conversation](llm%20sessions/2026-12-24_to_25_conversation.md), and record findings in the [review template](llm%20sessions/review_template.md).
+
 The project builds a 2025 water and sanitation spending baseline, projects real GDP through 2050 and estimates equivalent annual spending and requirements for three target years. Each country dataset has one row per economy. All projected amounts use constant 2025 US dollars.
 
 [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) explains the GDP projections. [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) explains the 5% real discount rate and gives a worked example. [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) explains population sources and country coverage. [PROJECT.md](PROJECT.md) documents the full procedure and verification status.
