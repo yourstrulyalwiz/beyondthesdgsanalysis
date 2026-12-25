@@ -1,6 +1,6 @@
 # Beyond the SDGs
 
-The project combines 2025 spending, annual GDP projections, equivalent annual water and WSS spending and UN population in one [consolidated master](03_intermediate/04_master_population.dta). Each country file has one row per ISO3. See [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) for GDP, [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) for spending and [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) for population and reporting samples.
+The project combines 2025 spending, annual GDP projections, equivalent annual water and WSS spending, UN population and spending requirements in one [consolidated master](03_intermediate/05_master_requirements.dta). Each country file has one row per ISO3. See [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) for GDP, [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) for spending, [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) for population and reporting samples and [Brief 05](05_documentation/Brief_05_Spending_Requirements.pdf) for equivalent annual requirements.
 
 ## Phase 1. Water and sanitation spending in 2025
 
@@ -13,7 +13,7 @@ The output is [country_master.dta](03_intermediate/country_master.dta). See the 
 1. Extract the full folder. Keep all four files in `01_raw` and the original `Global WASH Cost Estimates, 08Dec2026.xlsx` at the repository root.
 2. Open `Beyond_SDGs.stpr` in Stata to browse the project. Set the working directory to the folder containing `master.do`.
 3. Run `do master.do` in Stata 16 or later. The scripts use built-in commands.
-4. Check `06_logs/stage1.log`, `06_logs/stage2.log`, `06_logs/stage3.log` and `06_logs/stage4.log`. After saving your work, use `use "03_intermediate/04_master_population.dta", clear` to open the Phase 4 master.
+4. Check `06_logs/stage1.log`, `06_logs/stage2.log`, `06_logs/stage3.log`, `06_logs/stage4.log` and `06_logs/stage5.log`. After saving your work, use `use "03_intermediate/05_master_requirements.dta", clear` to open the Phase 5 master.
 
 You can also run the master from another working directory. Supply the folder containing the master as the argument, for example `do "D:/Beyond_SDGs/master.do" "D:/Beyond_SDGs"`.
 
@@ -21,15 +21,19 @@ You can also run the master from another working directory. Supply the folder co
 
 | Order | Script | Role |
 |---|---|---|
-| Start | [master.do](master.do) | Checks paths, runs all four phases, maintains separate logs and restores the previously open dataset. |
+| Start | [master.do](master.do) | Checks paths, runs all five phases, maintains separate logs and restores the previously open dataset. |
 | 1A | [01a_merge_inputs.do](02_dofiles/01a_merge_inputs.do) | Selects the 18 spending shares and supporting fields. Reads the master classifications and GDP. Checks each ISO3 and joins the two sources one to one. |
 | 1B | [01b_rebuild_levels.do](02_dofiles/01b_rebuild_levels.do) | Rebuilds all 18 dollar amounts, derives sample membership and labels the retained variables. |
 | 1C | [01c_validate_baseline.do](02_dofiles/01c_validate_baseline.do) | Tests coverage, source codes, missing values, zeros, conversion to dollars, bounds and the identity between total and component spending. |
 | 2 | [02_gdp_projections.do](02_dofiles/02_gdp_projections.do) | Constructs original CAGRs and peer averages, fills missing annual growth, chains real GDP and writes the wide files, audit and sensitivity results. |
 | 3 | [03_annualize_spending.do](02_dofiles/03_annualize_spending.do) | Matches the baseline shares to annual GDP, calculates equivalent annual GDP and spending, checks against annual cash flows and exports sample totals. |
 | 4 | [04_consolidate_population.do](02_dofiles/04_consolidate_population.do) | Merges all earlier country fields, the two UN definitions and revised eligibility flags. Checks the December costing workbook. |
+| 5A | [05a_extract_requirements.do](02_dofiles/05a_extract_requirements.do) | Checks headers, keys and reporting flags. Saves the source components, rates and inputs. |
+| 5B | [05b_replicate_requirements.do](02_dofiles/05b_replicate_requirements.do) | Reconciles all 144 annual components per economy and the six WASH totals with the workbook. |
+| 5C | [05c_annualize_requirements.do](02_dofiles/05c_annualize_requirements.do) | Rebuilds costs from service inputs and calculates the F01 estimates and separate F14 sensitivity. |
+| 5D | [05d_merge_validate.do](02_dofiles/05d_merge_validate.do) | Merges costs one to one by ISO3, checks accounting identities and earlier fields and exports the audit. |
 
-Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Phase 4 reads the three earlier country outputs, UN workbooks and both December rosters. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
+Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Phase 4 reads the three earlier country outputs, UN workbooks and both December rosters. Phase 5 reads the population master and the 8 December workbook. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
 
 ## Phase 1 input decisions
 
@@ -202,7 +206,7 @@ United Nations, Department of Economic and Social Affairs, Population Division (
 
 **The name `pop2025` changes meaning at Phase 4.** The original `country_master.dta` still uses that name for dashboard WDI population. In Phase 4 the old values move intact to `pop_wdi2025`. The name `pop2025` now belongs to the annual UN total series. This avoids mixing a 2025 WDI base with UN projections. All earlier spending amounts and the 19 missing WDI values are preserved.
 
-Use the calendar year for `YYYY`, from 2024 to 2050. The UN sheets use column E for the three-letter code and columns CG–DG for the 27 annual levels. Each source value is multiplied by 1,000 and rounded to a whole person. No country needs population imputation. Both area pairs sum to the single total for all 4,077 country-years. Never add the two scenarios. The data include the annual UN observations themselves. Guy's cost replication will separately follow his six benchmarks and interpolation convention.
+Use the calendar year for `YYYY`, from 2024 to 2050. The UN sheets use column E for the three-letter code and columns CG–DG for the 27 annual levels. Each source value is multiplied by 1,000 and rounded to a whole person. No country needs population imputation. Both area pairs sum to the single total for all 4,077 country-years. Never add the two scenarios. The data include the annual UN observations themselves. Phase 5 uses the 2024 and target-year endpoints for cost calculations. The Phase 4 population audit checks all six workbook benchmarks.
 
 ### Eligibility
 
@@ -222,16 +226,96 @@ The [sample reconciliation](04_outputs/04_sample_reconciliation.csv) compares co
 
 ### Benchmark checks and exceptions
 
-The [8 December workbook](Global%20WASH%20Cost%20Estimates%2C%2008Dec2026.xlsx) supplies roster checks and comparison values only. `Cost Algorithms` column B gives the ISO3 codes for rows 6–136. Check each name against rows 2–132 of both UN tabs before attaching codes, and require identical inclusion flags in `S3_Country` N and AA. `UN Pop 2025` corresponds to F01. The tab named `UN Pop 2024` matches F14 from the 2025 release.
+In Phase 4 the [8 December workbook](Global%20WASH%20Cost%20Estimates%2C%2008Dec2026.xlsx) supplies roster checks and comparison values only. `Cost Algorithms` column B gives the ISO3 codes for rows 6–136. Check each name against rows 2–132 of both UN tabs before attaching codes, and require identical inclusion flags in `S3_Country` N and AA. `UN Pop 2025` corresponds to F01. The tab named `UN Pop 2024` matches F14 from the 2025 release.
 
 Compare 2024, 2030, 2035, 2040, 2045 and 2050 in both areas. All 1,572 F14 checks and 1,566 of 1,572 F01 checks pass. In `UN Pop 2025` H10–M10 and `Cost Algorithms` R14–W14, the first five Belarus urban cells contain the next benchmark's value and 2050 is empty. The master takes the entire series directly from F01. The six correct values in people are 6,779,290, 6,655,613, 6,518,529, 6,404,049, 6,232,787 and 6,083,446. Neither original workbook is edited.
 
 The [validation CSV](04_outputs/04_population_validation.csv) reports `years_verified`, both benchmark match counts out of 12 and original and official urban pairs. Missing Guy values mean absent input, including 2050 for Belarus. `wdi_minus_un` is the dashboard count less the F01 total. `wdi_diff_pct` expresses the difference as a percentage of F01. `wdi_ge_1pct` identifies absolute differences of at least 1%, affecting 22 dashboard economies and 12 joint members. No eligibility flag depends on that diagnostic.
 
-### Verification and next step
+### Population checks
 
 The [optional Python builder](tools/build_phase4.py) reproduces the packaged Phase 4 dataset, audits and dictionary from the earlier releases and source workbooks. Run `python tools/build_phase4.py` from this checkout if needed. The release used Python 3.12, pandas 2.2.3 and NumPy 2.3.5. Stata runs independently. The CSV dictionary and briefs are release documentation.
 
-Run `python tests/check_release.py` for all four phases or `python tests/check_population.py` for Phase 4. The [independent test](tests/check_population.py) verifies file hashes, source cells, prior values, roster changes and saved outputs. The [test record](06_logs/release_checks.txt) documents the packaged files. A native Stata run remains unverified. When updating a source, review the release hashes, worksheet layout, years, country lists and known exceptions before revising the checks.
+Run `python tests/check_release.py` for all five phases or `python tests/check_population.py` for Phase 4. The [independent test](tests/check_population.py) verifies file hashes, source cells, prior values, roster changes and saved outputs. The [test record](06_logs/release_checks.txt) documents the packaged files. A native Stata run remains unverified. When updating a source, review the release hashes, worksheet layout, years, country lists and known exceptions before revising the checks.
 
-Phase 5 will annualize spending requirements. Phase 4 leaves all new financial calculations, per capita figures and spending gaps for subsequent work.
+## Phase 5. Equivalent annual spending requirements
+
+[Brief 05](05_documentation/Brief_05_Spending_Requirements.pdf) provides both the results and a six-year example. The [editable brief](05_documentation/Brief_05_Spending_Requirements.docx) includes the source and output links. This phase calculates requirements. Spending gaps, GDP shares of requirements and per capita estimates are reserved for Phase 6.
+
+### Rebuild only Phase 5
+
+Run the following from the project root after Phase 4. The standalone scripts replace the dataset in memory. The full `master.do` preserves it and records this stage in `06_logs/stage5.log`.
+
+```stata
+do "02_dofiles/05a_extract_requirements.do"
+do "02_dofiles/05b_replicate_requirements.do"
+do "02_dofiles/05c_annualize_requirements.do"
+do "02_dofiles/05d_merge_validate.do"
+use "03_intermediate/05_master_requirements.dta", clear
+isid iso3
+tabulate sample_req_main sample_spending
+summarize req_eq_sm_2050_n_wss req_prog_sm_2050_n_wss if sample_gap_main == 1
+```
+
+| File | Contents |
+|---|---|
+| [05a_requirements_original.dta](03_intermediate/05a_requirements_original.dta) | 131 rows and 223 fields. The `src_` cost components are annual millions of 2025 US dollars before support. Original population endpoints are in thousands. The `in_` fields retain the workbook column letters, including blanks. |
+| [05b_requirements_revised.dta](03_intermediate/05b_requirements_revised.dta) | 131 rows and 1,503 fields. ISO3, 17 audit fields and 495 annual amounts per scenario in constant 2025 US dollars including support. |
+| [05_master_requirements.dta](03_intermediate/05_master_requirements.dta) | 151 rows and 1,929 fields. All 427 fields from Phase 4 remain intact. The 20 economies outside the cost roster retain missing requirements. |
+| [05_requirements_dictionary.csv](05_documentation/05_requirements_dictionary.csv) | Names, units, definitions and sources for every field in the master. |
+| [05_requirements_validation.csv](04_outputs/05_requirements_validation.csv) | Six comparisons against the original present values and annual WASH amounts in Report Tables 11 and 12. |
+| [05_scenario_comparison.csv](04_outputs/05_scenario_comparison.csv) | Annual amounts in billions for the 130 reporting and 111 matched economies. Change is progressive less equal. The percentage uses equal as the denominator. |
+| [05_population_sensitivity.csv](04_outputs/05_population_sensitivity.csv) | The same comparisons under F14. Original timing here uses the F14 population split. |
+| [05_methodological_flags.csv](04_outputs/05_methodological_flags.csv) | Country identifiers, reporting flags, workbook row, coverage years, blank inputs and anomalies for all 151 economies. |
+
+### Read the country fields
+
+For a requirement, combine a scenario, pathway, target year, area, service and optional component with underscores. For example, `req_eq_sm_2050_n_wss` is the baseline annual cost of national SM water supply and sanitation through 2050. The field `req_prog_sm_2040_u_si_on` isolates the progressive new-user O&M for the urban sanitation increment through 2040.
+
+| Part | Codes |
+|---|---|
+| Scenario | `guy` reproduces the workbook, `req_eq` uses corrected inputs and equal annual O&M, `req_prog` uses those inputs and progressive O&M |
+| Pathway | `basic` or `sm` for safely managed |
+| Target | `2030`, `2040` or `2050`. Each starts in 2025. Choose one horizon at a time. |
+| Area | `r` rural, `u` urban, `n` national |
+| Service | `w` water supply, `s` sanitation, `h` hygiene, `wss` water supply plus sanitation, `wash` WSS plus hygiene, `si` additional SM sanitation chain |
+| Component | `cn` new capital, `on` new O&M, `ce` replacement capital, `oe` existing O&M. Omit for the total. |
+
+Use `sample_req_main` for the 130 reporting economies. Costa Rica remains a cost input and DPR Korea remains in the report. Use `sample_req_main_gdp` for the 129 reporting economies with GDP and `sample_gap_main` for the 111 with both GDP and WSS spending. Match WSS spending to WSS requirements. The two pathways are alternatives. SM sanitation already includes Basic sanitation and the additional chain. The `si` amount is a breakdown of the total. Water has separate Basic and SM profiles. Hygiene enters WASH once.
+
+### Interpret the country flags
+
+The 17 new audit fields are missing for the 20 economies outside the cost roster. Use the Phase 4 sample flags for selection.
+
+| Fields | Meaning |
+|---|---|
+| `guy_row`, `guy_report` | Physical row in `S3_Country` and the common value of reporting flags N and AA. |
+| `req_f01_fix` | Equals one for Belarus, whose urban benchmarks differ from F01. |
+| `req_yr_w`, `req_yr_b`, `req_yr_sm`, `req_yr_h` | Coverage years in `Coverage & Cost Data` columns Y, BJ, CC and DB for water, Basic sanitation, SM sanitation and hygiene respectively. |
+| `req_year_flag` | At least one coverage year differs from 2024 or is missing. |
+| `req_cov_rw`, `req_cov_uw`, `req_cov_rs`, `req_cov_us` | SM coverage exceeds at least basic for rural water (AO vs Z), urban water (AV vs AE), rural sanitation (CD vs BK) or urban sanitation (CL vs BQ). |
+| `req_cov_flags` | Sum of those four comparisons for the country. |
+| `req_bcc_blank` | Number of blank behaviour change cells in FJ, FU, GL, HC, IA, IC, IF and IH. |
+| `req_water_low2030`, `req_water_low2040`, `req_water_low2050` | Original national SM water cost is more than a cent below Basic. This affects 2, 4 and 6 reporting economies respectively. |
+
+### Replicate the 8 December 2026 workbook
+
+1. Read `S3_Country` rows 6–136. Match column B to ISO3, compare N and AA and verify the two header rows for AG–FT. Preserve the original series, including the Belarus discrepancy. Use `Coverage & Cost Data` for coverage and costs, `Distributions` for technology shares and lifetimes and `S3_Parameters` for support and discount rates.
+2. Read the ten active blocks of `Cost Algorithms`. Each stores 12 present values in thousands. Reconcile all 15,720 inputs to the 18,864 annual component values in `S3_Country`. Divide each present value by the horizon annuity factor and by 1,000 to get annual millions. The S3 amounts are already annualized.
+3. Convert annual millions to dollars. Apply support once using 1.105 for investment and replacement and 1.33 for recurrent costs (20% direct and 13% indirect). Reconcile the 130-economy WASH totals for both pathways and all three deadlines with Report Tables 11 and 12 before revising any inputs.
+
+### Correct and annualize
+
+- The revised series use Phase 4 F01, including the six corrected Belarus urban benchmarks. Costs depend on 2024 and the selected target year. Multiply the 2024 population by each service coverage fraction for existing users. Subtract this number from the target-year population and floor the result at zero for new users. Keep coverage rates and technology assumptions fixed across population scenarios.
+- Multiply new users by investment per person and divide by the years to target. Existing users incur annual replacement and O&M. For new users, apply the timing factor to the full annual O&M bill. Guy's original calculation charged the full amount for urban Basic sanitation and urban hygiene. In SM sanitation correct the embedded Basic portion once. The incremental chain already uses half.
+- With N equal to 6, 16 or 26, discount each end-of-year payment by `w_t = 1.05^(-t)` from `t = 1` through `N`. The equivalent annual amount is `sum(w_t × cost_t) / sum(w_t)`. A flat annual cost retains its value. Baseline new-user O&M uses 0.5 every year.
+- The progressive sensitivity adds equal cohorts at midyear. Charge half a year in the entry year and a full year thereafter. The share in year t is `(t − 0.5) / N`, whose discounted weighted averages are 0.476317, 0.435852 and 0.397175. This preserves the undiscounted total. Only new-user O&M changes between the revised scenarios.
+- F14 is a separate sensitivity. The 2040 WASH totals with original timing differ from Table 35 by less than US$180 each because Phase 4 rounds populations to whole people. The validation threshold is US$1,000 for this comparison.
+
+### Exceptions and checks
+
+Retain the 12 coverage inversions in nine economies. Seven of those economies are matched. Keep the 31 reporting economies with older or missing coverage years and flag cases where the original SM water cost is below Basic. The 1,042 blank behaviour change cells retain their source status in 05a and contribute zero in arithmetic only.
+
+Two items await clarification from Guy. The rural maintenance calculation in `Coverage & Cost Data` uses `GH = GC − FX + GG` with the full maintenance allowance. The urban sewerage calculation retains `HN = HP − HK` embedded in the urban rate. The project preserves both formulas and records the questions in Brief 05.
+
+With Phase 4 available, `python tools/build_phase5.py` regenerates the three Stata files, the four results CSVs and the dictionary. The [independent check](tests/check_requirements.py) reads workbook formulas and calculates the progressive profile using cohorts. Run `python tests/check_requirements.py` for this phase or `python tests/check_release.py` for all five. The [release record](06_logs/release_checks.txt) covers the Python build. Native Stata execution remains unverified.

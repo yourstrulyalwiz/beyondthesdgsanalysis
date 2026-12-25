@@ -1,5 +1,5 @@
 /*******************************************************************************
- Beyond the SDGs  |  Spending, GDP projections and population
+ Beyond the SDGs  |  Spending, GDP, population and service requirements
  Master run file  |  25 December 2026  |  Stata 16 or later
 
  From the extracted project folder, run     do master.do
@@ -9,6 +9,7 @@
  Phase 1 builds and validates the baseline. Phase 2 reads the saved country
  file and the original growth inputs. Phase 3 annualizes GDP and spending.
  Phase 4 merges the country outputs, annual UN population and sample flags.
+ Phase 5 replicates the original costs and annualizes two revised scenarios.
  Any failed check stops the run in its own phase.
  Check PROJECT.md for the source versions. No external packages required.
 *******************************************************************************/
@@ -27,6 +28,10 @@ confirm file "`root'/02_dofiles/04_consolidate_population.do"
 confirm file "`root'/01_raw/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx"
 confirm file "`root'/01_raw/WUP2025-F14-National-Definitions_Pop_by_category.xlsx"
 confirm file "`root'/Global WASH Cost Estimates, 08Dec2026.xlsx"
+confirm file "`root'/02_dofiles/05a_extract_requirements.do"
+confirm file "`root'/02_dofiles/05b_replicate_requirements.do"
+confirm file "`root'/02_dofiles/05c_annualize_requirements.do"
+confirm file "`root'/02_dofiles/05d_merge_validate.do"
 capture mkdir "`root'/03_intermediate"
 capture mkdir "`root'/04_outputs"
 capture mkdir "`root'/06_logs"
@@ -73,6 +78,19 @@ if `rc' == 0 {
     capture noisily do "`root'/02_dofiles/04_consolidate_population.do" "`root'"
     local rc = _rc
     if `rc' != 0 display as error "Run stopped. See 06_logs/stage4.log for the failed step."
+    log close `runlog'
+}
+if `rc' == 0 {
+    log using "`root'/06_logs/stage5.log", name(`runlog') text replace
+    capture noisily {
+        display as text "Stage 5    Annual requirements for water, sanitation and hygiene"
+        do "`root'/02_dofiles/05a_extract_requirements.do" "`root'"
+        do "`root'/02_dofiles/05b_replicate_requirements.do" "`root'"
+        do "`root'/02_dofiles/05c_annualize_requirements.do" "`root'"
+        do "`root'/02_dofiles/05d_merge_validate.do" "`root'"
+    }
+    local rc = _rc
+    if `rc' != 0 display as error "Run stopped. See 06_logs/stage5.log for the failed step."
     log close `runlog'
 }
 restore

@@ -254,6 +254,8 @@ def check_spending(master, wide):
     print('Verified 234 zeros, 1,026 missing spending cells, bounds, components, original shares and both sample summaries.')
     from check_population import run as check_population
     check_population()
+    from check_requirements import run as check_requirements
+    check_requirements()
 
 
 if __name__ == '__main__':
