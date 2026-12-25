@@ -1,0 +1,4 @@
+06_logs/*.log
+*.smcl
+~$*
+__pycache__/

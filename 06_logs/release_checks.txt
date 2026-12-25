@@ -1,0 +1,9 @@
+Beyond the SDGs, Phases 1 and 2. Release checks, 25 December 2026.
+Independent checks of the packaged files with Python and pandas.
+Native Stata execution was unavailable. Running master.do creates stage1.log and stage2.log.
+
+python tests/check_release.py
+Phase 1 matched 151 ISO3 codes, 18 spending shares and 18 USD series.
+Phase 2 matched 3,900 GDP values and 26 missing levels, with 198 substituted rates.
+All 22 groups and five intervals matched. Projections cover 132 spending and 112 joint economies.
+Both CSV summaries and 100 donor exclusions matched. Only the two Yemen exclusions have no alternative.
