@@ -156,7 +156,102 @@ def run():
             check(row.gdp2050_omit_usd, alt, .01)
             check(row.change_fraction, alt/gdp[c]-1)
     assert set(sensitivity.index) == expected and len(expected) == 100
-    print('Both CSV summaries and 100 donor exclusions matched. Only the two Yemen exclusions have no alternative.')
+    print('The Phase 2 CSV summaries and 100 donor exclusions matched. Only the two Yemen exclusions have no alternative.')
+    check_spending(master, wide)
+
+
+def check_spending(master, wide):
+    """Recompute all annual cash flows before discounting. Inputs are per ISO3."""
+    file = '03_annualized_spending.dta'
+    annual = read(file, 'iso3')
+    assert annual.index.equals(wide.index) and annual.shape == (151, 81)
+    descriptions = pd.read_csv(ROOT / '05_documentation' / '03_annualized_spending_dictionary.csv')
+    assert descriptions.variable.tolist() == ['iso3', *annual.columns]
+    with pd.read_stata(MID / file, iterator=True) as reader:
+        assert reader.variable_labels() == dict(zip(descriptions.variable, descriptions.description))
+    for row in descriptions.itertuples():
+        if row.variable == 'iso3':
+            continue
+        field = annual[row.variable]
+        n = int((field.notna() & field.ne('')).sum())
+        assert n == row.populated and len(annual) - n == row.blank_or_missing
+
+    meta = ('countryname wbregion wbsubregion income peer_region income_code gdpsrc2025 '
+            'sample_requirements_roster sample_requirements_gdp sample_water sample_spending sample_gap '
+            'gdp_imputed_ever gdp_first_fill gdp_last_fill gdp_single_peer gdp_sole_peer gdp_unresolved').split()
+    src = [f'src_{c}_{s}' for s in ('water', 'watersan') for c in ('te', 'ce', 're')]
+    pd.testing.assert_frame_equal(annual[meta], wide[meta], check_dtype=False)
+    pd.testing.assert_frame_equal(annual[src], master[src], check_dtype=False)
+
+    # S3_Parameters!B6:B8 in the 8 December costing workbook.
+    reference = {2030: 5.075692067267447, 2040: 10.837769560171994, 2050: 14.375185300995009}
+    expected_joint = {2030: 151.71, 2040: 175.12, 2050: 193.58}
+    sectors = ('water', 'wss')
+    bands = ('lower', 'middle', 'upper')
+    summary = pd.read_csv(OUT / '03_annualized_spending_summary.csv').set_index('sample_id', verify_integrity=True)
+    assert summary.shape == (2, 28)
+    roster = master.sample_spending.eq(1)
+    assert roster.equals(master.sample_water.eq(1))
+    assert annual.index[annual.gdp_unresolved.eq(1)].tolist() == ['PRK']
+    amounts = []
+    gdp_fields = []
+    largest_error = 0.0
+    for h, expected_factor in reference.items():
+        years = range(2025, h + 1)
+        gdp = wide[[f'gdp{year}_usd' for year in years]].to_numpy(dtype=float)
+        times = np.arange(1, len(years) + 1)
+        discounts = 1 / (1.05 ** times)
+        # Analytical denominator is independent of the summation in Stata.
+        factor = (1 - 1.05 ** (-len(years))) / .05
+        check(factor, expected_factor)
+        check(discounts.sum(), factor)
+        gdp_field = f'eaa_gdp_{h}'
+        gdp_fields.append(gdp_field)
+        check(annual[gdp_field], (gdp @ discounts) / factor, .01)
+        assert annual[gdp_field].notna().sum() == 150
+        assert annual[gdp_field].isna().equals(annual.gdp_unresolved.eq(1))
+        for sector in sectors:
+            for component in ('te', 'ce', 're'):
+                series = []
+                for band in bands:
+                    v = f'{component}_{sector}_{band}'
+                    dest = f'eaa_{v}_{h}'
+                    amounts.append(dest)
+                    current = annual[dest]
+                    assert current.notna().equals(roster) and current[roster].ge(0).all()
+                    assert current.eq(0).equals(master[v].eq(0))
+                    cashflows = gdp * master[v].to_numpy()[:, None] / 100
+                    check(cashflows[:, 0], master['lev_' + v], .01)
+                    explicit = (cashflows @ discounts) / factor
+                    np.testing.assert_allclose(current, explicit, rtol=0, atol=.01, equal_nan=True)
+                    largest_error = max(largest_error, np.nanmax(np.abs(explicit - current)))
+                    check(100 * current / annual[gdp_field], master[v])
+                    series.append(current[roster])
+                lower, middle, upper = series
+                assert (lower <= middle + .01).all() and (middle <= upper + .01).all()
+            for band in bands:
+                total, cap, rec = [annual[f'eaa_{c}_{sector}_{band}_{h}'] for c in ('te', 'ce', 're')]
+                np.testing.assert_allclose(total, cap + rec, atol=.01, rtol=0, equal_nan=True)
+        for cohort, n in [('sample_spending', 132), ('sample_gap', 112)]:
+            members = annual.loc[annual[cohort] == 1]
+            row = summary.loc[cohort]
+            assert len(members) == row.n_economies == n
+            denom = members[gdp_field].sum(min_count=n)
+            check(denom, row[gdp_field], .01)
+            for sector in sectors:
+                for band in bands:
+                    col = f'eaa_te_{sector}_{band}_{h}'
+                    check(members[col].sum(min_count=n), row[col], .01)
+                ratio = 100 * members[f'eaa_te_{sector}_middle_{h}'].sum(min_count=n) / denom
+                check(ratio, row[f'pct_{sector}_middle_{h}'])
+        assert round(summary.loc['sample_gap', f'eaa_te_wss_middle_{h}'] / 1e9, 2) == expected_joint[h]
+    assert list(annual) == meta + src + gdp_fields + amounts
+    assert annual[amounts].count().sum() == 7128
+    assert annual[amounts].isna().sum().sum() == 1026
+    assert annual[amounts].eq(0).sum().sum() == 234
+    print('Phase 3 verified 151 rows, 82 fields, 450 GDP estimates and 7,128 spending amounts.')
+    print(f'Maximum difference from discounting annual spending directly: USD {largest_error:.6f}.')
+    print('Verified 234 zeros, 1,026 missing spending cells, bounds, components, original shares and both sample summaries.')
 
 
 if __name__ == '__main__':

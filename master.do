@@ -1,5 +1,5 @@
 /*******************************************************************************
- Beyond the SDGs  |  2025 water and WSS spending, real GDP through 2050
+ Beyond the SDGs  |  Baseline, GDP projections and equivalent annual spending
  Master run file  |  25 December 2026  |  Stata 16 or later
 
  From the extracted project folder, run     do master.do
@@ -7,7 +7,8 @@
  Example     do "D:/Beyond_SDGs/master.do" "D:/Beyond_SDGs"
 
  Phase 1 builds and validates the baseline. Phase 2 reads the saved country
- file and the original growth inputs. A failure stops the run in that phase.
+ file and the original growth inputs. Phase 3 annualizes GDP and spending.
+ Any failed check stops the run in its own phase.
  Check PROJECT.md for the source versions. No external packages required.
 *******************************************************************************/
 version 16.0
@@ -20,6 +21,7 @@ confirm file "`root'/02_dofiles/01a_merge_inputs.do"
 confirm file "`root'/02_dofiles/01b_rebuild_levels.do"
 confirm file "`root'/02_dofiles/01c_validate_baseline.do"
 confirm file "`root'/02_dofiles/02_gdp_projections.do"
+confirm file "`root'/02_dofiles/03_annualize_spending.do"
 capture mkdir "`root'/03_intermediate"
 capture mkdir "`root'/04_outputs"
 capture mkdir "`root'/06_logs"
@@ -50,6 +52,14 @@ if `rc' == 0 {
     capture noisily do "`root'/02_dofiles/02_gdp_projections.do" "`root'"
     local rc = _rc
     if `rc' != 0 display as error "Run stopped. See 06_logs/stage2.log for the failed step."
+    log close `runlog'
+}
+if `rc' == 0 {
+    log using "`root'/06_logs/stage3.log", name(`runlog') text replace
+    display as text "Stage 3    Equivalent annual GDP and spending for 2030, 2040 and 2050"
+    capture noisily do "`root'/02_dofiles/03_annualize_spending.do" "`root'"
+    local rc = _rc
+    if `rc' != 0 display as error "Run stopped. See 06_logs/stage3.log for the failed step."
     log close `runlog'
 }
 restore

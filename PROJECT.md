@@ -1,6 +1,6 @@
 # Beyond the SDGs
 
-The project rebuilds a 2025 water and WSS spending baseline and projects real GDP through 2050. Both phases retain **one row per economy**. Use [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) for the methodology and all 110 region, income and period combinations.
+The project rebuilds the 2025 baseline, projects real GDP to 2050 and calculates equivalent annual water and WSS spending. All three country datasets retain **one row per economy**. [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) covers GDP growth and all 110 region, income and period combinations. [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) covers annualization, a worked example and both samples.
 
 ## Phase 1. Water and sanitation spending in 2025
 
@@ -13,7 +13,7 @@ The output is [country_master.dta](03_intermediate/country_master.dta). See the 
 1. Extract the full folder. Keep the two input files in `01_raw`.
 2. Open `Beyond_SDGs.stpr` in Stata to browse the project. Set the working directory to the folder containing `master.do`.
 3. Run `do master.do` in Stata 16 or later. The scripts use built-in commands.
-4. Check `06_logs/stage1.log` and `06_logs/stage2.log` for the completion messages. After saving your work, use `use "03_intermediate/02_gdp_projections.dta", clear` to examine the GDP file.
+4. Check `06_logs/stage1.log`, `06_logs/stage2.log` and `06_logs/stage3.log`. After saving your work, use `use "03_intermediate/03_annualized_spending.dta", clear` to open the Phase 3 results.
 
 You can also run the master from another working directory. Supply the folder containing the master as the argument, for example `do "D:/Beyond_SDGs/master.do" "D:/Beyond_SDGs"`.
 
@@ -21,13 +21,14 @@ You can also run the master from another working directory. Supply the folder co
 
 | Order | Script | Role |
 |---|---|---|
-| Start | [master.do](master.do) | Checks paths, runs both phases, maintains separate logs and restores the previously open dataset. |
+| Start | [master.do](master.do) | Checks paths, runs all three phases, maintains separate logs and restores the previously open dataset. |
 | 1A | [01a_merge_inputs.do](02_dofiles/01a_merge_inputs.do) | Selects the 18 spending shares and supporting fields. Reads the master classifications and GDP. Checks each ISO3 and joins the two sources one to one. |
 | 1B | [01b_rebuild_levels.do](02_dofiles/01b_rebuild_levels.do) | Rebuilds all 18 dollar amounts, derives sample membership and labels the retained variables. |
 | 1C | [01c_validate_baseline.do](02_dofiles/01c_validate_baseline.do) | Tests coverage, source codes, missing values, zeros, conversion to dollars, bounds and the identity between total and component spending. |
 | 2 | [02_gdp_projections.do](02_dofiles/02_gdp_projections.do) | Constructs original CAGRs and peer averages, fills missing annual growth, chains real GDP and writes the wide files, audit and sensitivity results. |
+| 3 | [03_annualize_spending.do](02_dofiles/03_annualize_spending.do) | Matches the baseline shares to annual GDP, calculates equivalent annual GDP and spending, checks against annual cash flows and exports sample totals. |
 
-Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
+Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
 
 ## Phase 1 input decisions
 
@@ -111,10 +112,59 @@ The estimates keep Venezuela's own rates in 2026 and 2027. Afghanistan and Syria
 | Water and WSS spending | 132 | 126 | 132 |
 | Provisional joint sample | 112 | 107 | 112 |
 
-All 3,622 existing annual GDP levels are preserved within a cent. Replacing 198 annual growth rates restores 278 additional annual levels because later national growth can resume once an earlier missing level is filled. The five restored joint-sample economies account for US$279.70 billion of projected 2050 GDP, or 0.32% of the joint total. This phase ends before annual spending, discounting or gap estimation.
+All 3,622 existing annual GDP levels are preserved within a cent. Replacing 198 annual growth rates restores 278 additional annual levels because later national growth can resume once an earlier missing level is filled. The five restored joint-sample economies account for US$279.70 billion of projected 2050 GDP, or 0.32% of the joint total. Phase 3 uses these annual GDP levels without changing the growth assumptions.
 
 The packaged Phase 2 datasets and tables were computed in Python from the original workbook and Phase 1 data. Their 3,900 populated GDP levels agree with the separate assessment workbook to within US$0.01. All 100 sensitivity outcomes agree. The Stata programs have been reviewed statically. Native Stata execution is unverified. The [release checks](06_logs/release_checks.txt) are independent of Stata's run logs.
 
 To check the saved data, run `python tests/check_release.py` with Python 3.10 or later, NumPy and pandas. The check independently reads the raw workbook cells and dashboard, rebuilds the growth and spending calculations, and compares the Stata and CSV files. It is optional for Stata users. On a future source update, review the row range, eligibility labels and release counts before updating the documentation and checks.
 
-The two original repository-root files remain available. The Phase 1 dashboard copy under `01_raw` matches the original dashboard byte for byte. The costing workbook at the root is reserved for a later phase.
+The two original repository-root files remain available. The Phase 1 dashboard copy under `01_raw` matches the original dashboard byte for byte. The costing workbook at the root provides a reference for the discount convention. None of the three scripts reads GDP or costs from that workbook.
+
+## Phase 3. Equivalent annual spending
+
+[Brief 03 in PDF](05_documentation/Brief_03_Annualized_Spending.pdf) and [editable Word](05_documentation/Brief_03_Annualized_Spending.docx) explain the calculation. To rebuild this phase alone, save your current work, keep the two country datasets in `03_intermediate` and run `do 02_dofiles/03_annualize_spending.do` from the repository root. Standalone execution leaves the wide result in memory.
+
+| File | Contents |
+|---|---|
+| [03_annualized_spending.dta](03_intermediate/03_annualized_spending.dta) | 151 economies and 82 fields. The file has 25 identifying, sample and source fields, 3 annualized GDP values and 54 annualized spending values. |
+| [Variable dictionary](05_documentation/03_annualized_spending_dictionary.csv) | Field order, name, description, unit, horizon, input or formula, codes, nonmissing and missing counts. |
+| [Sample summary](04_outputs/03_annualized_spending_summary.csv) | Two rows and 29 fields. Each row gives a sample name and count, then GDP, lower, middle and upper spending totals and middle spending as a percentage of GDP for both sectors in each period. |
+
+### Timing and calculation
+
+Match `country_master.dta` and `02_gdp_projections.dta` by ISO3. Verify that the base GDP and sample flags agree. Hold each of the 18 Phase 1 shares constant. A value of 0.50 represents 0.50% of GDP. For an end year H the first payment is at the end of 2025 and the last at the end of H.
+
+| Period | Annual payments | Annuity factor at 5% real |
+|---|---:|---:|
+| 2025–2030 | 6 | 5.0756920673 |
+| 2025–2040 | 16 | 10.8377695602 |
+| 2025–2050 | 26 | 14.3751853010 |
+
+The timing follows `Global WASH Cost Estimates, 08Dec2026.xlsx`, sheet `Distributions`, cell B3 and row 98. The factors agree with `S3_Parameters`, cells B6 through B8. The model computes the full-precision factors in the do-file.
+
+1. Calculate each weight as `1 / (1.05 ^ (year - 2024))`. Sum the weights over the indicated period to obtain its annuity factor.
+2. Multiply each Phase 2 GDP level by the corresponding weight, sum the products and divide by the factor. The result, `eaa_gdp_H`, is the constant annual GDP with the same present value as the original path.
+3. Multiply `eaa_gdp_H` by the corresponding Phase 1 share divided by 100. This gives the equivalent annual spending amount. For example, `eaa_te_wss_middle_2040` covers the entire 2025–2040 period.
+4. Check each estimate by forming the spending series year by year, discounting the payments and dividing their sum by the same factor. The calculation discards these temporary values. Neither dataset contains an NPV-per-year series.
+
+Each spending name follows `eaa_COMPONENT_SECTOR_BOUND_H`. Components are `te` for total, `ce` for capital and `re` for recurrent. Sectors are `water` and `wss`. Bounds are `lower`, `middle` and `upper`. The six `src_` codes identify how the dashboard estimated spending. Its original suffix `watersan` denotes WSS. The data retain the GDP source, sample membership and peer substitution flags. Join to Phase 1 for the original percentages and to Phase 2 for annual GDP paths.
+
+### Reading the totals
+
+All `eaa_` fields in the dataset and CSV are constant 2025 US dollars per year. Divide by one billion for the table below. For each sample and period, `pct_wss_middle_H` equals 100 times the sum of middle WSS amounts divided by the sum of equivalent annual GDP. The broad water share uses the same denominator. Each economy retains its own share, while its weight in aggregate GDP varies with its growth.
+
+| Sample and middle estimate | 2025–2030 | 2025–2040 | 2025–2050 |
+|---|---:|---:|---:|
+| Water, 132 economies | 307.25 | 353.14 | 388.36 |
+| WSS, 132 economies | 174.38 | 200.69 | 221.33 |
+| Water, 112 joint economies | 281.25 | 323.81 | 356.54 |
+| WSS, 112 joint economies | 151.71 | 175.12 | 193.58 |
+| WSS as a share of GDP, 112 joint economies | 0.336% | 0.333% | 0.328% |
+
+WSS is part of water. The 112 joint economies belong to the 132-economy sample. Keep these overlapping totals separate. `sample_gap` identifies a provisional set for later comparison with requirements. Phase 3 calculates spending only. Future gap estimates will require annualizing the requirements over the same periods on matched coverage, then subtracting equivalent annual spending.
+
+### Release checks
+
+The 151 rows include 150 with complete GDP and 132 with spending. Six economies in the spending sample and five in the joint sample use at least one substituted growth rate. Afghanistan and Syria keep their single-peer flags. DPR Korea retains missing GDP. Spending is missing for all 19 economies without dashboard records, including DPR Korea.
+
+Python and pandas produced the packaged data from the two verified country files. The independent [release test](tests/check_release.py) reconstructed annual spending and used the closed-form annuity factor. All 7,128 populated spending amounts agreed within one cent. The checks verified 450 GDP amounts, 234 true spending zeros, 1,026 missing spending entries, both sets of sample totals, ordered bounds and the capital-plus-recurrent identity. The [test record](06_logs/release_checks.txt) documents this run. Native Stata execution remains unverified.
