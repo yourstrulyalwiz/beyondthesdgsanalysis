@@ -252,6 +252,8 @@ def check_spending(master, wide):
     print('Phase 3 verified 151 rows, 82 fields, 450 GDP estimates and 7,128 spending amounts.')
     print(f'Maximum difference from discounting annual spending directly: USD {largest_error:.6f}.')
     print('Verified 234 zeros, 1,026 missing spending cells, bounds, components, original shares and both sample summaries.')
+    from check_population import run as check_population
+    check_population()
 
 
 if __name__ == '__main__':

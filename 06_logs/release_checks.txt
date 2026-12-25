@@ -1,6 +1,9 @@
-Beyond the SDGs, Phases 1 to 3. Release checks, 25 December 2026.
-Independent checks of the packaged files with Python and pandas.
-Native Stata execution was unavailable. Running master.do creates stage1.log, stage2.log and stage3.log.
+Beyond the SDGs, Phases 1 to 4. Release checks, 25 December 2026.
+Python 3.12.16, pandas 2.2.3 and NumPy 2.3.5.
+Native Stata execution was unavailable. Running master.do creates stage1.log through stage4.log.
+
+python tools/build_phase4.py
+Two builds produced byte-identical Phase 4 Stata data, population audit, sample reconciliation and dictionary.
 
 python tests/check_release.py
 Phase 1 matched 151 ISO3 codes, 18 spending shares and 18 USD series.
@@ -10,3 +13,10 @@ The Phase 2 CSV summaries and 100 donor exclusions matched. Only the two Yemen e
 Phase 3 verified 151 rows, 82 fields, 450 GDP estimates and 7,128 spending amounts.
 Maximum difference from discounting annual spending directly: USD 0.000244.
 Verified 234 zeros, 1,026 missing spending cells, bounds, components, original shares and both sample summaries.
+Phase 4 preserved 286 unique Phase 1-3 fields including ISO3, with all missing values unchanged.
+Verified 427 fields, dictionary coverage and both 151-row audit exports.
+All 20,385 UN levels match the original files. Both area splits and national totals agree for 4,077 country-years.
+Guy workbook F01 matches 1,566/1,572. Only Belarus urban differs (five shifted, one absent). F14 matches 1,572/1,572.
+Eligibility verified. 130 report costs, 129 also have GDP, 132 have spending and 111 qualify for comparison.
+Against the Excel joint roster, GNB enters and CRI leaves. PRK retains population without GDP or spending.
+All 132 WDI baselines preserved. Absolute differences of at least 1% from F01 affect 22, including 12 joint members.

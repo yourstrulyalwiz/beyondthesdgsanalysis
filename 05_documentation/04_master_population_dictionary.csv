@@ -1,0 +1,428 @@
+position,variable,description,unit,source,detail,codes_and_notes,populated,blank_or_missing
+1,iso3,Three-letter economy code,Text,country_master.dta,Countries!B8:B158,,151,0
+2,countryname,Country or economy,Text,country_master.dta,Countries!C8:C158,,151,0
+3,wbregion,"World Bank region code, FY2027",Text,country_master.dta,Countries!BD8:BD158,,151,0
+4,wbsubregion,"Sub-Saharan Africa subdivision, AFE or AFW",Text,country_master.dta,Countries!BF8:BF158,,48,103
+5,income,"World Bank income group, November 2026",Text,country_master.dta,Countries!X8:X158,,151,0
+6,lending,"World Bank lending group, FY2027",Text,country_master.dta,Countries!W8:W158,,151,0
+7,sdgregion,UN SDG reporting region,Text,country_master.dta,Countries!AX8:AX158,,151,0
+8,lldc,Landlocked developing country,0 or 1,country_master.dta,Countries!D8:D158,"0 = No, 1 = Yes",151,0
+9,ldc,Least developed country,0 or 1,country_master.dta,Countries!E8:E158,"0 = No, 1 = Yes",151,0
+10,sids,Small island developing state,0 or 1,country_master.dta,Countries!F8:F158,"0 = No, 1 = Yes",151,0
+11,fcv27,"Public FCV list, FY2027",0 or 1,country_master.dta,Countries!G8:G158,"0 = No, 1 = Yes",151,0
+12,fragility27,"Institutional fragility, FY2027",0 or 1,country_master.dta,Countries!H8:H158,"0 = No, 1 = Yes",151,0
+13,fcs26,"Fragile and conflict-affected situations, FY2026",0 or 1,country_master.dta,Countries!I8:I158,"0 = No, 1 = Yes",151,0
+14,hipc,Heavily indebted poor country,0 or 1,country_master.dta,Countries!J8:J158,"0 = No, 1 = Yes",151,0
+15,hipc_stage,HIPC status,Text,country_master.dta,Countries!K8:K158,,151,0
+16,waterstress,"Water stress, SDG 6.4.2 (fraction, 1 = 100%)",Fraction,country_master.dta,Countries!AT8:AT158,,139,12
+17,waterstress_cat,FAO water stress class,Text,country_master.dta,Countries!AU8:AU158,,151,0
+18,waterstress_year,Year of the latest water stress estimate,Year,country_master.dta,Countries!AV8:AV158,,139,12
+19,waterstress_status,FAO observation status,Text,country_master.dta,Countries!AW8:AW158,,139,12
+20,gdp2025_usd,Agreed 2025 GDP (current USD),2025 USD,country_master.dta,Countries!S8:S158,,150,1
+21,gdpsrc2025,Source of agreed 2025 GDP,Text,country_master.dta,Countries!T8:T158,,151,0
+22,pop_wdi2025,"Dashboard population in 2025 (WDI, people)",People,country_master.dta,Dashboard / pop2025,Renamed from Phase 1 pop2025. Missing for 19 economies without dashboard data.,132,19
+23,govexp_pctgdp,"General government expenditure, 2013-2024 mean (% of GDP)",% of GDP,country_master.dta,Dashboard / exp,,132,19
+24,sample_requirements_roster,On the requirements roster,0 or 1,country_master.dta,Countries!L8:L158,"0 = No, 1 = Yes",151,0
+25,sample_requirements_gdp,Requirements roster with positive 2025 GDP,0 or 1,country_master.dta,01b_rebuild_levels.do,"0 = No, 1 = Yes",151,0
+26,sample_water,All three 2025 water spending totals available,0 or 1,country_master.dta,01b_rebuild_levels.do,"0 = No, 1 = Yes",151,0
+27,sample_spending,All three 2025 WSS spending totals available,0 or 1,country_master.dta,01b_rebuild_levels.do,"0 = No, 1 = Yes",151,0
+28,sample_gap,Provisional overlap of requirements with GDP and WSS spending,0 or 1,country_master.dta,01b_rebuild_levels.do,"0 = No, 1 = Yes. Legacy Phase 3 selection. Use sample_gap_main for the revised sample.",151,0
+29,boost,BOOST country indicator,0 or 1,country_master.dta,Dashboard / boost,"0 = No, 1 = Yes",132,19
+30,soe_share,SOE share used for estimation (fraction),Fraction,country_master.dta,Dashboard / soe_share,,132,19
+31,soe_is_own,Uses the country's own SOE share,0 or 1,country_master.dta,Dashboard / soe_is_own,"0 = No, 1 = Yes",132,19
+32,src_te_water,Water total spending method,Method code,country_master.dta,Dashboard / src_te_water,"1 = Model, 2 = Region by income, 3 = Income, 4 = Region, 5 = All economies",132,19
+33,src_ce_water,Water capital spending method,Method code,country_master.dta,Dashboard / src_ce_water,"1 = Model, 2 = Region by income, 3 = Income, 4 = Region, 5 = All economies",132,19
+34,src_re_water,Water recurrent spending method,Method code,country_master.dta,Dashboard / src_re_water,"1 = Model, 2 = Region by income, 3 = Income, 4 = Region, 5 = All economies",132,19
+35,src_te_watersan,WSS total spending method,Method code,country_master.dta,Dashboard / src_te_watersan,"1 = Model, 2 = Region by income, 3 = Income, 4 = Region, 5 = All economies",132,19
+36,src_ce_watersan,WSS capital spending method,Method code,country_master.dta,Dashboard / src_ce_watersan,"1 = Model, 2 = Region by income, 3 = Income, 4 = Region, 5 = All economies",132,19
+37,src_re_watersan,WSS recurrent spending method,Method code,country_master.dta,Dashboard / src_re_watersan,"1 = Model, 2 = Region by income, 3 = Income, 4 = Region, 5 = All economies",132,19
+38,te_water_lower,"Water total spending, lower (% of GDP)",% of GDP,country_master.dta,Dashboard / te_water_lower,,132,19
+39,lev_te_water_lower,"Water total spending, lower (2025 USD)",2025 USD,country_master.dta,GDP × te_water_lower / 100,,132,19
+40,te_water_middle,"Water total spending, middle (% of GDP)",% of GDP,country_master.dta,Dashboard / te_water_middle,,132,19
+41,lev_te_water_middle,"Water total spending, middle (2025 USD)",2025 USD,country_master.dta,GDP × te_water_middle / 100,,132,19
+42,te_water_upper,"Water total spending, upper (% of GDP)",% of GDP,country_master.dta,Dashboard / te_water_upper,,132,19
+43,lev_te_water_upper,"Water total spending, upper (2025 USD)",2025 USD,country_master.dta,GDP × te_water_upper / 100,,132,19
+44,ce_water_lower,"Water capital spending, lower (% of GDP)",% of GDP,country_master.dta,Dashboard / ce_water_lower,,132,19
+45,lev_ce_water_lower,"Water capital spending, lower (2025 USD)",2025 USD,country_master.dta,GDP × ce_water_lower / 100,,132,19
+46,ce_water_middle,"Water capital spending, middle (% of GDP)",% of GDP,country_master.dta,Dashboard / ce_water_middle,,132,19
+47,lev_ce_water_middle,"Water capital spending, middle (2025 USD)",2025 USD,country_master.dta,GDP × ce_water_middle / 100,,132,19
+48,ce_water_upper,"Water capital spending, upper (% of GDP)",% of GDP,country_master.dta,Dashboard / ce_water_upper,,132,19
+49,lev_ce_water_upper,"Water capital spending, upper (2025 USD)",2025 USD,country_master.dta,GDP × ce_water_upper / 100,,132,19
+50,re_water_lower,"Water recurrent spending, lower (% of GDP)",% of GDP,country_master.dta,Dashboard / re_water_lower,,132,19
+51,lev_re_water_lower,"Water recurrent spending, lower (2025 USD)",2025 USD,country_master.dta,GDP × re_water_lower / 100,,132,19
+52,re_water_middle,"Water recurrent spending, middle (% of GDP)",% of GDP,country_master.dta,Dashboard / re_water_middle,,132,19
+53,lev_re_water_middle,"Water recurrent spending, middle (2025 USD)",2025 USD,country_master.dta,GDP × re_water_middle / 100,,132,19
+54,re_water_upper,"Water recurrent spending, upper (% of GDP)",% of GDP,country_master.dta,Dashboard / re_water_upper,,132,19
+55,lev_re_water_upper,"Water recurrent spending, upper (2025 USD)",2025 USD,country_master.dta,GDP × re_water_upper / 100,,132,19
+56,te_wss_lower,"WSS total spending, lower (% of GDP)",% of GDP,country_master.dta,Dashboard / te_wss_lower,,132,19
+57,lev_te_wss_lower,"WSS total spending, lower (2025 USD)",2025 USD,country_master.dta,GDP × te_wss_lower / 100,,132,19
+58,te_wss_middle,"WSS total spending, middle (% of GDP)",% of GDP,country_master.dta,Dashboard / te_wss_middle,,132,19
+59,lev_te_wss_middle,"WSS total spending, middle (2025 USD)",2025 USD,country_master.dta,GDP × te_wss_middle / 100,,132,19
+60,te_wss_upper,"WSS total spending, upper (% of GDP)",% of GDP,country_master.dta,Dashboard / te_wss_upper,,132,19
+61,lev_te_wss_upper,"WSS total spending, upper (2025 USD)",2025 USD,country_master.dta,GDP × te_wss_upper / 100,,132,19
+62,ce_wss_lower,"WSS capital spending, lower (% of GDP)",% of GDP,country_master.dta,Dashboard / ce_wss_lower,,132,19
+63,lev_ce_wss_lower,"WSS capital spending, lower (2025 USD)",2025 USD,country_master.dta,GDP × ce_wss_lower / 100,,132,19
+64,ce_wss_middle,"WSS capital spending, middle (% of GDP)",% of GDP,country_master.dta,Dashboard / ce_wss_middle,,132,19
+65,lev_ce_wss_middle,"WSS capital spending, middle (2025 USD)",2025 USD,country_master.dta,GDP × ce_wss_middle / 100,,132,19
+66,ce_wss_upper,"WSS capital spending, upper (% of GDP)",% of GDP,country_master.dta,Dashboard / ce_wss_upper,,132,19
+67,lev_ce_wss_upper,"WSS capital spending, upper (2025 USD)",2025 USD,country_master.dta,GDP × ce_wss_upper / 100,,132,19
+68,re_wss_lower,"WSS recurrent spending, lower (% of GDP)",% of GDP,country_master.dta,Dashboard / re_wss_lower,,132,19
+69,lev_re_wss_lower,"WSS recurrent spending, lower (2025 USD)",2025 USD,country_master.dta,GDP × re_wss_lower / 100,,132,19
+70,re_wss_middle,"WSS recurrent spending, middle (% of GDP)",% of GDP,country_master.dta,Dashboard / re_wss_middle,,132,19
+71,lev_re_wss_middle,"WSS recurrent spending, middle (2025 USD)",2025 USD,country_master.dta,GDP × re_wss_middle / 100,,132,19
+72,re_wss_upper,"WSS recurrent spending, upper (% of GDP)",% of GDP,country_master.dta,Dashboard / re_wss_upper,,132,19
+73,lev_re_wss_upper,"WSS recurrent spending, upper (2025 USD)",2025 USD,country_master.dta,GDP × re_wss_upper / 100,,132,19
+74,peer_region,"WB region used for peers, with AFE and AFW separate",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+75,income_code,November 2026 WB income code for peer selection,Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+76,gdp_ssp_status,"SSP2 country eligibility, Countries column AQ",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+77,gdp_original_complete,Complete GDP path from national inputs alone,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+78,gdp_imputed_ever,At least one annual growth rate replaced,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+79,gdp_imp_years,Number of annual growth rates replaced over 2026-2050,Years,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+80,gdp_first_fill,First year using a peer rate,Year,02_gdp_projections.dta,See 02_gdp_dictionary.md,Blank if no peer substitution was made.,12,139
+81,gdp_last_fill,Last year using a peer rate,Year,02_gdp_projections.dta,See 02_gdp_dictionary.md,Blank if no peer substitution was made.,12,139
+82,gdp_single_peer,At least one substitution with exactly one donor,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+83,gdp_sole_peer,ISO3 of the sole donor where applicable in this release,Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,Blank when no substitution depends on one donor.,2,149
+84,gdp_unresolved,No continuous GDP path through 2050,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+85,gdp2026_usd,Real GDP in 2026 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+86,gdp2027_usd,Real GDP in 2027 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+87,gdp2028_usd,Real GDP in 2028 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+88,gdp2029_usd,Real GDP in 2029 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+89,gdp2030_usd,Real GDP in 2030 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+90,gdp2031_usd,Real GDP in 2031 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+91,gdp2032_usd,Real GDP in 2032 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+92,gdp2033_usd,Real GDP in 2033 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+93,gdp2034_usd,Real GDP in 2034 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+94,gdp2035_usd,Real GDP in 2035 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+95,gdp2036_usd,Real GDP in 2036 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+96,gdp2037_usd,Real GDP in 2037 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+97,gdp2038_usd,Real GDP in 2038 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+98,gdp2039_usd,Real GDP in 2039 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+99,gdp2040_usd,Real GDP in 2040 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+100,gdp2041_usd,Real GDP in 2041 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+101,gdp2042_usd,Real GDP in 2042 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+102,gdp2043_usd,Real GDP in 2043 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+103,gdp2044_usd,Real GDP in 2044 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+104,gdp2045_usd,Real GDP in 2045 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+105,gdp2046_usd,Real GDP in 2046 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+106,gdp2047_usd,Real GDP in 2047 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+107,gdp2048_usd,Real GDP in 2048 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+108,gdp2049_usd,Real GDP in 2049 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+109,gdp2050_usd,Real GDP in 2050 (constant 2025 USD),Constant 2025 USD,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+110,gdp_cagr2030,"National CAGR eligible as input, 2026-2030 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,142,9
+111,gdp_growth_peer2030,"Mean of original national CAGRs, 2026-2030 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+112,gdp_peer_n2030,"Eligible national CAGRs in group, 2026-2030",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+113,gdp_nfill2030,"Number of annual rates replaced, 2026-2030",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+114,gdp_cagr2035,"National CAGR eligible as input, 2031-2035 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+115,gdp_growth_peer2035,"Mean of original national CAGRs, 2031-2035 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+116,gdp_peer_n2035,"Eligible national CAGRs in group, 2031-2035",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+117,gdp_nfill2035,"Number of annual rates replaced, 2031-2035",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+118,gdp_cagr2040,"National CAGR eligible as input, 2036-2040 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+119,gdp_growth_peer2040,"Mean of original national CAGRs, 2036-2040 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+120,gdp_peer_n2040,"Eligible national CAGRs in group, 2036-2040",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+121,gdp_nfill2040,"Number of annual rates replaced, 2036-2040",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+122,gdp_cagr2045,"National CAGR eligible as input, 2041-2045 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+123,gdp_growth_peer2045,"Mean of original national CAGRs, 2041-2045 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+124,gdp_peer_n2045,"Eligible national CAGRs in group, 2041-2045",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+125,gdp_nfill2045,"Number of annual rates replaced, 2041-2045",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+126,gdp_cagr2050,"National CAGR eligible as input, 2046-2050 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+127,gdp_growth_peer2050,"Mean of original national CAGRs, 2046-2050 (fraction)",Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+128,gdp_peer_n2050,"Eligible national CAGRs in group, 2046-2050",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+129,gdp_nfill2050,"Number of annual rates replaced, 2046-2050",Economies,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+130,gdp_growth_original2026,Original national real growth in 2026 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+131,gdp_growth_original2027,Original national real growth in 2027 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+132,gdp_growth_original2028,Original national real growth in 2028 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,142,9
+133,gdp_growth_original2029,Original national real growth in 2029 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,142,9
+134,gdp_growth_original2030,Original national real growth in 2030 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,142,9
+135,gdp_growth_original2031,Original national real growth in 2031 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+136,gdp_growth_original2032,Original national real growth in 2032 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+137,gdp_growth_original2033,Original national real growth in 2033 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+138,gdp_growth_original2034,Original national real growth in 2034 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+139,gdp_growth_original2035,Original national real growth in 2035 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+140,gdp_growth_original2036,Original national real growth in 2036 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+141,gdp_growth_original2037,Original national real growth in 2037 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+142,gdp_growth_original2038,Original national real growth in 2038 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+143,gdp_growth_original2039,Original national real growth in 2039 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+144,gdp_growth_original2040,Original national real growth in 2040 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+145,gdp_growth_original2041,Original national real growth in 2041 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+146,gdp_growth_original2042,Original national real growth in 2042 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+147,gdp_growth_original2043,Original national real growth in 2043 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+148,gdp_growth_original2044,Original national real growth in 2044 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+149,gdp_growth_original2045,Original national real growth in 2045 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+150,gdp_growth_original2046,Original national real growth in 2046 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+151,gdp_growth_original2047,Original national real growth in 2047 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+152,gdp_growth_original2048,Original national real growth in 2048 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+153,gdp_growth_original2049,Original national real growth in 2049 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+154,gdp_growth_original2050,Original national real growth in 2050 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,143,8
+155,gdp_growth_applied2026,Real growth applied in 2026 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+156,gdp_growth_applied2027,Real growth applied in 2027 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+157,gdp_growth_applied2028,Real growth applied in 2028 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+158,gdp_growth_applied2029,Real growth applied in 2029 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+159,gdp_growth_applied2030,Real growth applied in 2030 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+160,gdp_growth_applied2031,Real growth applied in 2031 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+161,gdp_growth_applied2032,Real growth applied in 2032 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+162,gdp_growth_applied2033,Real growth applied in 2033 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+163,gdp_growth_applied2034,Real growth applied in 2034 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+164,gdp_growth_applied2035,Real growth applied in 2035 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+165,gdp_growth_applied2036,Real growth applied in 2036 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+166,gdp_growth_applied2037,Real growth applied in 2037 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+167,gdp_growth_applied2038,Real growth applied in 2038 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+168,gdp_growth_applied2039,Real growth applied in 2039 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+169,gdp_growth_applied2040,Real growth applied in 2040 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+170,gdp_growth_applied2041,Real growth applied in 2041 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+171,gdp_growth_applied2042,Real growth applied in 2042 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+172,gdp_growth_applied2043,Real growth applied in 2043 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+173,gdp_growth_applied2044,Real growth applied in 2044 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+174,gdp_growth_applied2045,Real growth applied in 2045 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+175,gdp_growth_applied2046,Real growth applied in 2046 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+176,gdp_growth_applied2047,Real growth applied in 2047 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+177,gdp_growth_applied2048,Real growth applied in 2048 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+178,gdp_growth_applied2049,Real growth applied in 2049 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+179,gdp_growth_applied2050,Real growth applied in 2050 (fraction),Decimal rate,02_gdp_projections.dta,See 02_gdp_dictionary.md,,150,1
+180,gdp_growth_source2026,"Growth used in 2026 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+181,gdp_growth_source2027,"Growth used in 2027 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+182,gdp_growth_source2028,"Growth used in 2028 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+183,gdp_growth_source2029,"Growth used in 2029 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+184,gdp_growth_source2030,"Growth used in 2030 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+185,gdp_growth_source2031,"Growth used in 2031 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+186,gdp_growth_source2032,"Growth used in 2032 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+187,gdp_growth_source2033,"Growth used in 2033 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+188,gdp_growth_source2034,"Growth used in 2034 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+189,gdp_growth_source2035,"Growth used in 2035 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+190,gdp_growth_source2036,"Growth used in 2036 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+191,gdp_growth_source2037,"Growth used in 2037 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+192,gdp_growth_source2038,"Growth used in 2038 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+193,gdp_growth_source2039,"Growth used in 2039 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+194,gdp_growth_source2040,"Growth used in 2040 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+195,gdp_growth_source2041,"Growth used in 2041 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+196,gdp_growth_source2042,"Growth used in 2042 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+197,gdp_growth_source2043,"Growth used in 2043 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+198,gdp_growth_source2044,"Growth used in 2044 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+199,gdp_growth_source2045,"Growth used in 2045 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+200,gdp_growth_source2046,"Growth used in 2046 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+201,gdp_growth_source2047,"Growth used in 2047 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+202,gdp_growth_source2048,"Growth used in 2048 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+203,gdp_growth_source2049,"Growth used in 2049 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+204,gdp_growth_source2050,"Growth used in 2050 (WEO, SSP2, Peer or None)",Code,02_gdp_projections.dta,See 02_gdp_dictionary.md,,151,0
+205,gdp_imputed2026,Used a group growth rate in 2026,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+206,gdp_imputed2027,Used a group growth rate in 2027,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+207,gdp_imputed2028,Used a group growth rate in 2028,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+208,gdp_imputed2029,Used a group growth rate in 2029,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+209,gdp_imputed2030,Used a group growth rate in 2030,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+210,gdp_imputed2031,Used a group growth rate in 2031,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+211,gdp_imputed2032,Used a group growth rate in 2032,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+212,gdp_imputed2033,Used a group growth rate in 2033,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+213,gdp_imputed2034,Used a group growth rate in 2034,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+214,gdp_imputed2035,Used a group growth rate in 2035,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+215,gdp_imputed2036,Used a group growth rate in 2036,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+216,gdp_imputed2037,Used a group growth rate in 2037,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+217,gdp_imputed2038,Used a group growth rate in 2038,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+218,gdp_imputed2039,Used a group growth rate in 2039,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+219,gdp_imputed2040,Used a group growth rate in 2040,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+220,gdp_imputed2041,Used a group growth rate in 2041,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+221,gdp_imputed2042,Used a group growth rate in 2042,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+222,gdp_imputed2043,Used a group growth rate in 2043,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+223,gdp_imputed2044,Used a group growth rate in 2044,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+224,gdp_imputed2045,Used a group growth rate in 2045,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+225,gdp_imputed2046,Used a group growth rate in 2046,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+226,gdp_imputed2047,Used a group growth rate in 2047,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+227,gdp_imputed2048,Used a group growth rate in 2048,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+228,gdp_imputed2049,Used a group growth rate in 2049,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+229,gdp_imputed2050,Used a group growth rate in 2050,Indicator,02_gdp_projections.dta,See 02_gdp_dictionary.md,"0 = No, 1 = Yes",151,0
+230,eaa_gdp_2030,"Equivalent annual GDP, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,"Phase 2 GDP from gdp2025_usd through gdp2030_usd, annuitized at 5% real",,150,1
+231,eaa_gdp_2040,"Equivalent annual GDP, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,"Phase 2 GDP from gdp2025_usd through gdp2040_usd, annuitized at 5% real",,150,1
+232,eaa_gdp_2050,"Equivalent annual GDP, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,"Phase 2 GDP from gdp2025_usd through gdp2050_usd, annuitized at 5% real",,150,1
+233,eaa_te_water_lower_2030,"Water total, lower EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_lower / 100 multiplied by eaa_gdp_2030,,132,19
+234,eaa_te_water_middle_2030,"Water total, middle EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_middle / 100 multiplied by eaa_gdp_2030,,132,19
+235,eaa_te_water_upper_2030,"Water total, upper EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_upper / 100 multiplied by eaa_gdp_2030,,132,19
+236,eaa_ce_water_lower_2030,"Water capital, lower EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_lower / 100 multiplied by eaa_gdp_2030,,132,19
+237,eaa_ce_water_middle_2030,"Water capital, middle EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_middle / 100 multiplied by eaa_gdp_2030,,132,19
+238,eaa_ce_water_upper_2030,"Water capital, upper EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_upper / 100 multiplied by eaa_gdp_2030,,132,19
+239,eaa_re_water_lower_2030,"Water recurrent, lower EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_lower / 100 multiplied by eaa_gdp_2030,,132,19
+240,eaa_re_water_middle_2030,"Water recurrent, middle EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_middle / 100 multiplied by eaa_gdp_2030,,132,19
+241,eaa_re_water_upper_2030,"Water recurrent, upper EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_upper / 100 multiplied by eaa_gdp_2030,,132,19
+242,eaa_te_wss_lower_2030,"WSS total, lower EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_lower / 100 multiplied by eaa_gdp_2030,,132,19
+243,eaa_te_wss_middle_2030,"WSS total, middle EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_middle / 100 multiplied by eaa_gdp_2030,,132,19
+244,eaa_te_wss_upper_2030,"WSS total, upper EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_upper / 100 multiplied by eaa_gdp_2030,,132,19
+245,eaa_ce_wss_lower_2030,"WSS capital, lower EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_lower / 100 multiplied by eaa_gdp_2030,,132,19
+246,eaa_ce_wss_middle_2030,"WSS capital, middle EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_middle / 100 multiplied by eaa_gdp_2030,,132,19
+247,eaa_ce_wss_upper_2030,"WSS capital, upper EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_upper / 100 multiplied by eaa_gdp_2030,,132,19
+248,eaa_re_wss_lower_2030,"WSS recurrent, lower EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_lower / 100 multiplied by eaa_gdp_2030,,132,19
+249,eaa_re_wss_middle_2030,"WSS recurrent, middle EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_middle / 100 multiplied by eaa_gdp_2030,,132,19
+250,eaa_re_wss_upper_2030,"WSS recurrent, upper EAA, 2025-2030 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_upper / 100 multiplied by eaa_gdp_2030,,132,19
+251,eaa_te_water_lower_2040,"Water total, lower EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_lower / 100 multiplied by eaa_gdp_2040,,132,19
+252,eaa_te_water_middle_2040,"Water total, middle EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_middle / 100 multiplied by eaa_gdp_2040,,132,19
+253,eaa_te_water_upper_2040,"Water total, upper EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_upper / 100 multiplied by eaa_gdp_2040,,132,19
+254,eaa_ce_water_lower_2040,"Water capital, lower EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_lower / 100 multiplied by eaa_gdp_2040,,132,19
+255,eaa_ce_water_middle_2040,"Water capital, middle EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_middle / 100 multiplied by eaa_gdp_2040,,132,19
+256,eaa_ce_water_upper_2040,"Water capital, upper EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_upper / 100 multiplied by eaa_gdp_2040,,132,19
+257,eaa_re_water_lower_2040,"Water recurrent, lower EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_lower / 100 multiplied by eaa_gdp_2040,,132,19
+258,eaa_re_water_middle_2040,"Water recurrent, middle EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_middle / 100 multiplied by eaa_gdp_2040,,132,19
+259,eaa_re_water_upper_2040,"Water recurrent, upper EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_upper / 100 multiplied by eaa_gdp_2040,,132,19
+260,eaa_te_wss_lower_2040,"WSS total, lower EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_lower / 100 multiplied by eaa_gdp_2040,,132,19
+261,eaa_te_wss_middle_2040,"WSS total, middle EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_middle / 100 multiplied by eaa_gdp_2040,,132,19
+262,eaa_te_wss_upper_2040,"WSS total, upper EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_upper / 100 multiplied by eaa_gdp_2040,,132,19
+263,eaa_ce_wss_lower_2040,"WSS capital, lower EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_lower / 100 multiplied by eaa_gdp_2040,,132,19
+264,eaa_ce_wss_middle_2040,"WSS capital, middle EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_middle / 100 multiplied by eaa_gdp_2040,,132,19
+265,eaa_ce_wss_upper_2040,"WSS capital, upper EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_upper / 100 multiplied by eaa_gdp_2040,,132,19
+266,eaa_re_wss_lower_2040,"WSS recurrent, lower EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_lower / 100 multiplied by eaa_gdp_2040,,132,19
+267,eaa_re_wss_middle_2040,"WSS recurrent, middle EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_middle / 100 multiplied by eaa_gdp_2040,,132,19
+268,eaa_re_wss_upper_2040,"WSS recurrent, upper EAA, 2025-2040 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_upper / 100 multiplied by eaa_gdp_2040,,132,19
+269,eaa_te_water_lower_2050,"Water total, lower EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_lower / 100 multiplied by eaa_gdp_2050,,132,19
+270,eaa_te_water_middle_2050,"Water total, middle EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_middle / 100 multiplied by eaa_gdp_2050,,132,19
+271,eaa_te_water_upper_2050,"Water total, upper EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_water_upper / 100 multiplied by eaa_gdp_2050,,132,19
+272,eaa_ce_water_lower_2050,"Water capital, lower EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_lower / 100 multiplied by eaa_gdp_2050,,132,19
+273,eaa_ce_water_middle_2050,"Water capital, middle EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_middle / 100 multiplied by eaa_gdp_2050,,132,19
+274,eaa_ce_water_upper_2050,"Water capital, upper EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_water_upper / 100 multiplied by eaa_gdp_2050,,132,19
+275,eaa_re_water_lower_2050,"Water recurrent, lower EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_lower / 100 multiplied by eaa_gdp_2050,,132,19
+276,eaa_re_water_middle_2050,"Water recurrent, middle EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_middle / 100 multiplied by eaa_gdp_2050,,132,19
+277,eaa_re_water_upper_2050,"Water recurrent, upper EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_water_upper / 100 multiplied by eaa_gdp_2050,,132,19
+278,eaa_te_wss_lower_2050,"WSS total, lower EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_lower / 100 multiplied by eaa_gdp_2050,,132,19
+279,eaa_te_wss_middle_2050,"WSS total, middle EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_middle / 100 multiplied by eaa_gdp_2050,,132,19
+280,eaa_te_wss_upper_2050,"WSS total, upper EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 te_wss_upper / 100 multiplied by eaa_gdp_2050,,132,19
+281,eaa_ce_wss_lower_2050,"WSS capital, lower EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_lower / 100 multiplied by eaa_gdp_2050,,132,19
+282,eaa_ce_wss_middle_2050,"WSS capital, middle EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_middle / 100 multiplied by eaa_gdp_2050,,132,19
+283,eaa_ce_wss_upper_2050,"WSS capital, upper EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 ce_wss_upper / 100 multiplied by eaa_gdp_2050,,132,19
+284,eaa_re_wss_lower_2050,"WSS recurrent, lower EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_lower / 100 multiplied by eaa_gdp_2050,,132,19
+285,eaa_re_wss_middle_2050,"WSS recurrent, middle EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_middle / 100 multiplied by eaa_gdp_2050,,132,19
+286,eaa_re_wss_upper_2050,"WSS recurrent, upper EAA, 2025-2050 (constant 2025 USD)",Constant 2025 USD per year,03_annualized_spending.dta,Phase 1 re_wss_upper / 100 multiplied by eaa_gdp_2050,,132,19
+287,pop2024,"UN WUP 2025 F01 - Total, 2024 (people)",People,"UN DESA WUP 2025 F01, Total, CG (thousands x 1,000, rounded)",,,151,0
+288,pop2025,"UN WUP 2025 F01 - Total, 2025 (people)",People,"UN DESA WUP 2025 F01, Total, CH (thousands x 1,000, rounded)",,,151,0
+289,pop2026,"UN WUP 2025 F01 - Total, 2026 (people)",People,"UN DESA WUP 2025 F01, Total, CI (thousands x 1,000, rounded)",,,151,0
+290,pop2027,"UN WUP 2025 F01 - Total, 2027 (people)",People,"UN DESA WUP 2025 F01, Total, CJ (thousands x 1,000, rounded)",,,151,0
+291,pop2028,"UN WUP 2025 F01 - Total, 2028 (people)",People,"UN DESA WUP 2025 F01, Total, CK (thousands x 1,000, rounded)",,,151,0
+292,pop2029,"UN WUP 2025 F01 - Total, 2029 (people)",People,"UN DESA WUP 2025 F01, Total, CL (thousands x 1,000, rounded)",,,151,0
+293,pop2030,"UN WUP 2025 F01 - Total, 2030 (people)",People,"UN DESA WUP 2025 F01, Total, CM (thousands x 1,000, rounded)",,,151,0
+294,pop2031,"UN WUP 2025 F01 - Total, 2031 (people)",People,"UN DESA WUP 2025 F01, Total, CN (thousands x 1,000, rounded)",,,151,0
+295,pop2032,"UN WUP 2025 F01 - Total, 2032 (people)",People,"UN DESA WUP 2025 F01, Total, CO (thousands x 1,000, rounded)",,,151,0
+296,pop2033,"UN WUP 2025 F01 - Total, 2033 (people)",People,"UN DESA WUP 2025 F01, Total, CP (thousands x 1,000, rounded)",,,151,0
+297,pop2034,"UN WUP 2025 F01 - Total, 2034 (people)",People,"UN DESA WUP 2025 F01, Total, CQ (thousands x 1,000, rounded)",,,151,0
+298,pop2035,"UN WUP 2025 F01 - Total, 2035 (people)",People,"UN DESA WUP 2025 F01, Total, CR (thousands x 1,000, rounded)",,,151,0
+299,pop2036,"UN WUP 2025 F01 - Total, 2036 (people)",People,"UN DESA WUP 2025 F01, Total, CS (thousands x 1,000, rounded)",,,151,0
+300,pop2037,"UN WUP 2025 F01 - Total, 2037 (people)",People,"UN DESA WUP 2025 F01, Total, CT (thousands x 1,000, rounded)",,,151,0
+301,pop2038,"UN WUP 2025 F01 - Total, 2038 (people)",People,"UN DESA WUP 2025 F01, Total, CU (thousands x 1,000, rounded)",,,151,0
+302,pop2039,"UN WUP 2025 F01 - Total, 2039 (people)",People,"UN DESA WUP 2025 F01, Total, CV (thousands x 1,000, rounded)",,,151,0
+303,pop2040,"UN WUP 2025 F01 - Total, 2040 (people)",People,"UN DESA WUP 2025 F01, Total, CW (thousands x 1,000, rounded)",,,151,0
+304,pop2041,"UN WUP 2025 F01 - Total, 2041 (people)",People,"UN DESA WUP 2025 F01, Total, CX (thousands x 1,000, rounded)",,,151,0
+305,pop2042,"UN WUP 2025 F01 - Total, 2042 (people)",People,"UN DESA WUP 2025 F01, Total, CY (thousands x 1,000, rounded)",,,151,0
+306,pop2043,"UN WUP 2025 F01 - Total, 2043 (people)",People,"UN DESA WUP 2025 F01, Total, CZ (thousands x 1,000, rounded)",,,151,0
+307,pop2044,"UN WUP 2025 F01 - Total, 2044 (people)",People,"UN DESA WUP 2025 F01, Total, DA (thousands x 1,000, rounded)",,,151,0
+308,pop2045,"UN WUP 2025 F01 - Total, 2045 (people)",People,"UN DESA WUP 2025 F01, Total, DB (thousands x 1,000, rounded)",,,151,0
+309,pop2046,"UN WUP 2025 F01 - Total, 2046 (people)",People,"UN DESA WUP 2025 F01, Total, DC (thousands x 1,000, rounded)",,,151,0
+310,pop2047,"UN WUP 2025 F01 - Total, 2047 (people)",People,"UN DESA WUP 2025 F01, Total, DD (thousands x 1,000, rounded)",,,151,0
+311,pop2048,"UN WUP 2025 F01 - Total, 2048 (people)",People,"UN DESA WUP 2025 F01, Total, DE (thousands x 1,000, rounded)",,,151,0
+312,pop2049,"UN WUP 2025 F01 - Total, 2049 (people)",People,"UN DESA WUP 2025 F01, Total, DF (thousands x 1,000, rounded)",,,151,0
+313,pop2050,"UN WUP 2025 F01 - Total, 2050 (people)",People,"UN DESA WUP 2025 F01, Total, DG (thousands x 1,000, rounded)",,,151,0
+314,pop_rur2024,"UN WUP 2025 F01 - Rural, 2024 (people)",People,"UN DESA WUP 2025 F01, Rural, CG (thousands x 1,000, rounded)",,,151,0
+315,pop_rur2025,"UN WUP 2025 F01 - Rural, 2025 (people)",People,"UN DESA WUP 2025 F01, Rural, CH (thousands x 1,000, rounded)",,,151,0
+316,pop_rur2026,"UN WUP 2025 F01 - Rural, 2026 (people)",People,"UN DESA WUP 2025 F01, Rural, CI (thousands x 1,000, rounded)",,,151,0
+317,pop_rur2027,"UN WUP 2025 F01 - Rural, 2027 (people)",People,"UN DESA WUP 2025 F01, Rural, CJ (thousands x 1,000, rounded)",,,151,0
+318,pop_rur2028,"UN WUP 2025 F01 - Rural, 2028 (people)",People,"UN DESA WUP 2025 F01, Rural, CK (thousands x 1,000, rounded)",,,151,0
+319,pop_rur2029,"UN WUP 2025 F01 - Rural, 2029 (people)",People,"UN DESA WUP 2025 F01, Rural, CL (thousands x 1,000, rounded)",,,151,0
+320,pop_rur2030,"UN WUP 2025 F01 - Rural, 2030 (people)",People,"UN DESA WUP 2025 F01, Rural, CM (thousands x 1,000, rounded)",,,151,0
+321,pop_rur2031,"UN WUP 2025 F01 - Rural, 2031 (people)",People,"UN DESA WUP 2025 F01, Rural, CN (thousands x 1,000, rounded)",,,151,0
+322,pop_rur2032,"UN WUP 2025 F01 - Rural, 2032 (people)",People,"UN DESA WUP 2025 F01, Rural, CO (thousands x 1,000, rounded)",,,151,0
+323,pop_rur2033,"UN WUP 2025 F01 - Rural, 2033 (people)",People,"UN DESA WUP 2025 F01, Rural, CP (thousands x 1,000, rounded)",,,151,0
+324,pop_rur2034,"UN WUP 2025 F01 - Rural, 2034 (people)",People,"UN DESA WUP 2025 F01, Rural, CQ (thousands x 1,000, rounded)",,,151,0
+325,pop_rur2035,"UN WUP 2025 F01 - Rural, 2035 (people)",People,"UN DESA WUP 2025 F01, Rural, CR (thousands x 1,000, rounded)",,,151,0
+326,pop_rur2036,"UN WUP 2025 F01 - Rural, 2036 (people)",People,"UN DESA WUP 2025 F01, Rural, CS (thousands x 1,000, rounded)",,,151,0
+327,pop_rur2037,"UN WUP 2025 F01 - Rural, 2037 (people)",People,"UN DESA WUP 2025 F01, Rural, CT (thousands x 1,000, rounded)",,,151,0
+328,pop_rur2038,"UN WUP 2025 F01 - Rural, 2038 (people)",People,"UN DESA WUP 2025 F01, Rural, CU (thousands x 1,000, rounded)",,,151,0
+329,pop_rur2039,"UN WUP 2025 F01 - Rural, 2039 (people)",People,"UN DESA WUP 2025 F01, Rural, CV (thousands x 1,000, rounded)",,,151,0
+330,pop_rur2040,"UN WUP 2025 F01 - Rural, 2040 (people)",People,"UN DESA WUP 2025 F01, Rural, CW (thousands x 1,000, rounded)",,,151,0
+331,pop_rur2041,"UN WUP 2025 F01 - Rural, 2041 (people)",People,"UN DESA WUP 2025 F01, Rural, CX (thousands x 1,000, rounded)",,,151,0
+332,pop_rur2042,"UN WUP 2025 F01 - Rural, 2042 (people)",People,"UN DESA WUP 2025 F01, Rural, CY (thousands x 1,000, rounded)",,,151,0
+333,pop_rur2043,"UN WUP 2025 F01 - Rural, 2043 (people)",People,"UN DESA WUP 2025 F01, Rural, CZ (thousands x 1,000, rounded)",,,151,0
+334,pop_rur2044,"UN WUP 2025 F01 - Rural, 2044 (people)",People,"UN DESA WUP 2025 F01, Rural, DA (thousands x 1,000, rounded)",,,151,0
+335,pop_rur2045,"UN WUP 2025 F01 - Rural, 2045 (people)",People,"UN DESA WUP 2025 F01, Rural, DB (thousands x 1,000, rounded)",,,151,0
+336,pop_rur2046,"UN WUP 2025 F01 - Rural, 2046 (people)",People,"UN DESA WUP 2025 F01, Rural, DC (thousands x 1,000, rounded)",,,151,0
+337,pop_rur2047,"UN WUP 2025 F01 - Rural, 2047 (people)",People,"UN DESA WUP 2025 F01, Rural, DD (thousands x 1,000, rounded)",,,151,0
+338,pop_rur2048,"UN WUP 2025 F01 - Rural, 2048 (people)",People,"UN DESA WUP 2025 F01, Rural, DE (thousands x 1,000, rounded)",,,151,0
+339,pop_rur2049,"UN WUP 2025 F01 - Rural, 2049 (people)",People,"UN DESA WUP 2025 F01, Rural, DF (thousands x 1,000, rounded)",,,151,0
+340,pop_rur2050,"UN WUP 2025 F01 - Rural, 2050 (people)",People,"UN DESA WUP 2025 F01, Rural, DG (thousands x 1,000, rounded)",,,151,0
+341,pop_urb2024,"UN WUP 2025 F01 - Cities and Towns, 2024 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CG (thousands x 1,000, rounded)",,,151,0
+342,pop_urb2025,"UN WUP 2025 F01 - Cities and Towns, 2025 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CH (thousands x 1,000, rounded)",,,151,0
+343,pop_urb2026,"UN WUP 2025 F01 - Cities and Towns, 2026 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CI (thousands x 1,000, rounded)",,,151,0
+344,pop_urb2027,"UN WUP 2025 F01 - Cities and Towns, 2027 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CJ (thousands x 1,000, rounded)",,,151,0
+345,pop_urb2028,"UN WUP 2025 F01 - Cities and Towns, 2028 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CK (thousands x 1,000, rounded)",,,151,0
+346,pop_urb2029,"UN WUP 2025 F01 - Cities and Towns, 2029 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CL (thousands x 1,000, rounded)",,,151,0
+347,pop_urb2030,"UN WUP 2025 F01 - Cities and Towns, 2030 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CM (thousands x 1,000, rounded)",,,151,0
+348,pop_urb2031,"UN WUP 2025 F01 - Cities and Towns, 2031 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CN (thousands x 1,000, rounded)",,,151,0
+349,pop_urb2032,"UN WUP 2025 F01 - Cities and Towns, 2032 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CO (thousands x 1,000, rounded)",,,151,0
+350,pop_urb2033,"UN WUP 2025 F01 - Cities and Towns, 2033 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CP (thousands x 1,000, rounded)",,,151,0
+351,pop_urb2034,"UN WUP 2025 F01 - Cities and Towns, 2034 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CQ (thousands x 1,000, rounded)",,,151,0
+352,pop_urb2035,"UN WUP 2025 F01 - Cities and Towns, 2035 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CR (thousands x 1,000, rounded)",,,151,0
+353,pop_urb2036,"UN WUP 2025 F01 - Cities and Towns, 2036 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CS (thousands x 1,000, rounded)",,,151,0
+354,pop_urb2037,"UN WUP 2025 F01 - Cities and Towns, 2037 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CT (thousands x 1,000, rounded)",,,151,0
+355,pop_urb2038,"UN WUP 2025 F01 - Cities and Towns, 2038 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CU (thousands x 1,000, rounded)",,,151,0
+356,pop_urb2039,"UN WUP 2025 F01 - Cities and Towns, 2039 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CV (thousands x 1,000, rounded)",,,151,0
+357,pop_urb2040,"UN WUP 2025 F01 - Cities and Towns, 2040 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CW (thousands x 1,000, rounded)",,,151,0
+358,pop_urb2041,"UN WUP 2025 F01 - Cities and Towns, 2041 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CX (thousands x 1,000, rounded)",,,151,0
+359,pop_urb2042,"UN WUP 2025 F01 - Cities and Towns, 2042 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CY (thousands x 1,000, rounded)",,,151,0
+360,pop_urb2043,"UN WUP 2025 F01 - Cities and Towns, 2043 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, CZ (thousands x 1,000, rounded)",,,151,0
+361,pop_urb2044,"UN WUP 2025 F01 - Cities and Towns, 2044 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DA (thousands x 1,000, rounded)",,,151,0
+362,pop_urb2045,"UN WUP 2025 F01 - Cities and Towns, 2045 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DB (thousands x 1,000, rounded)",,,151,0
+363,pop_urb2046,"UN WUP 2025 F01 - Cities and Towns, 2046 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DC (thousands x 1,000, rounded)",,,151,0
+364,pop_urb2047,"UN WUP 2025 F01 - Cities and Towns, 2047 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DD (thousands x 1,000, rounded)",,,151,0
+365,pop_urb2048,"UN WUP 2025 F01 - Cities and Towns, 2048 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DE (thousands x 1,000, rounded)",,,151,0
+366,pop_urb2049,"UN WUP 2025 F01 - Cities and Towns, 2049 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DF (thousands x 1,000, rounded)",,,151,0
+367,pop_urb2050,"UN WUP 2025 F01 - Cities and Towns, 2050 (people)",People,"UN DESA WUP 2025 F01, Cities and Towns, DG (thousands x 1,000, rounded)",,,151,0
+368,pop_rur_nat2024,"UN WUP 2025 F14 - Rural, 2024 (people)",People,"UN DESA WUP 2025 F14, Rural, CG (thousands x 1,000, rounded)",,,151,0
+369,pop_rur_nat2025,"UN WUP 2025 F14 - Rural, 2025 (people)",People,"UN DESA WUP 2025 F14, Rural, CH (thousands x 1,000, rounded)",,,151,0
+370,pop_rur_nat2026,"UN WUP 2025 F14 - Rural, 2026 (people)",People,"UN DESA WUP 2025 F14, Rural, CI (thousands x 1,000, rounded)",,,151,0
+371,pop_rur_nat2027,"UN WUP 2025 F14 - Rural, 2027 (people)",People,"UN DESA WUP 2025 F14, Rural, CJ (thousands x 1,000, rounded)",,,151,0
+372,pop_rur_nat2028,"UN WUP 2025 F14 - Rural, 2028 (people)",People,"UN DESA WUP 2025 F14, Rural, CK (thousands x 1,000, rounded)",,,151,0
+373,pop_rur_nat2029,"UN WUP 2025 F14 - Rural, 2029 (people)",People,"UN DESA WUP 2025 F14, Rural, CL (thousands x 1,000, rounded)",,,151,0
+374,pop_rur_nat2030,"UN WUP 2025 F14 - Rural, 2030 (people)",People,"UN DESA WUP 2025 F14, Rural, CM (thousands x 1,000, rounded)",,,151,0
+375,pop_rur_nat2031,"UN WUP 2025 F14 - Rural, 2031 (people)",People,"UN DESA WUP 2025 F14, Rural, CN (thousands x 1,000, rounded)",,,151,0
+376,pop_rur_nat2032,"UN WUP 2025 F14 - Rural, 2032 (people)",People,"UN DESA WUP 2025 F14, Rural, CO (thousands x 1,000, rounded)",,,151,0
+377,pop_rur_nat2033,"UN WUP 2025 F14 - Rural, 2033 (people)",People,"UN DESA WUP 2025 F14, Rural, CP (thousands x 1,000, rounded)",,,151,0
+378,pop_rur_nat2034,"UN WUP 2025 F14 - Rural, 2034 (people)",People,"UN DESA WUP 2025 F14, Rural, CQ (thousands x 1,000, rounded)",,,151,0
+379,pop_rur_nat2035,"UN WUP 2025 F14 - Rural, 2035 (people)",People,"UN DESA WUP 2025 F14, Rural, CR (thousands x 1,000, rounded)",,,151,0
+380,pop_rur_nat2036,"UN WUP 2025 F14 - Rural, 2036 (people)",People,"UN DESA WUP 2025 F14, Rural, CS (thousands x 1,000, rounded)",,,151,0
+381,pop_rur_nat2037,"UN WUP 2025 F14 - Rural, 2037 (people)",People,"UN DESA WUP 2025 F14, Rural, CT (thousands x 1,000, rounded)",,,151,0
+382,pop_rur_nat2038,"UN WUP 2025 F14 - Rural, 2038 (people)",People,"UN DESA WUP 2025 F14, Rural, CU (thousands x 1,000, rounded)",,,151,0
+383,pop_rur_nat2039,"UN WUP 2025 F14 - Rural, 2039 (people)",People,"UN DESA WUP 2025 F14, Rural, CV (thousands x 1,000, rounded)",,,151,0
+384,pop_rur_nat2040,"UN WUP 2025 F14 - Rural, 2040 (people)",People,"UN DESA WUP 2025 F14, Rural, CW (thousands x 1,000, rounded)",,,151,0
+385,pop_rur_nat2041,"UN WUP 2025 F14 - Rural, 2041 (people)",People,"UN DESA WUP 2025 F14, Rural, CX (thousands x 1,000, rounded)",,,151,0
+386,pop_rur_nat2042,"UN WUP 2025 F14 - Rural, 2042 (people)",People,"UN DESA WUP 2025 F14, Rural, CY (thousands x 1,000, rounded)",,,151,0
+387,pop_rur_nat2043,"UN WUP 2025 F14 - Rural, 2043 (people)",People,"UN DESA WUP 2025 F14, Rural, CZ (thousands x 1,000, rounded)",,,151,0
+388,pop_rur_nat2044,"UN WUP 2025 F14 - Rural, 2044 (people)",People,"UN DESA WUP 2025 F14, Rural, DA (thousands x 1,000, rounded)",,,151,0
+389,pop_rur_nat2045,"UN WUP 2025 F14 - Rural, 2045 (people)",People,"UN DESA WUP 2025 F14, Rural, DB (thousands x 1,000, rounded)",,,151,0
+390,pop_rur_nat2046,"UN WUP 2025 F14 - Rural, 2046 (people)",People,"UN DESA WUP 2025 F14, Rural, DC (thousands x 1,000, rounded)",,,151,0
+391,pop_rur_nat2047,"UN WUP 2025 F14 - Rural, 2047 (people)",People,"UN DESA WUP 2025 F14, Rural, DD (thousands x 1,000, rounded)",,,151,0
+392,pop_rur_nat2048,"UN WUP 2025 F14 - Rural, 2048 (people)",People,"UN DESA WUP 2025 F14, Rural, DE (thousands x 1,000, rounded)",,,151,0
+393,pop_rur_nat2049,"UN WUP 2025 F14 - Rural, 2049 (people)",People,"UN DESA WUP 2025 F14, Rural, DF (thousands x 1,000, rounded)",,,151,0
+394,pop_rur_nat2050,"UN WUP 2025 F14 - Rural, 2050 (people)",People,"UN DESA WUP 2025 F14, Rural, DG (thousands x 1,000, rounded)",,,151,0
+395,pop_urb_nat2024,"UN WUP 2025 F14 - Urban, 2024 (people)",People,"UN DESA WUP 2025 F14, Urban, CG (thousands x 1,000, rounded)",,,151,0
+396,pop_urb_nat2025,"UN WUP 2025 F14 - Urban, 2025 (people)",People,"UN DESA WUP 2025 F14, Urban, CH (thousands x 1,000, rounded)",,,151,0
+397,pop_urb_nat2026,"UN WUP 2025 F14 - Urban, 2026 (people)",People,"UN DESA WUP 2025 F14, Urban, CI (thousands x 1,000, rounded)",,,151,0
+398,pop_urb_nat2027,"UN WUP 2025 F14 - Urban, 2027 (people)",People,"UN DESA WUP 2025 F14, Urban, CJ (thousands x 1,000, rounded)",,,151,0
+399,pop_urb_nat2028,"UN WUP 2025 F14 - Urban, 2028 (people)",People,"UN DESA WUP 2025 F14, Urban, CK (thousands x 1,000, rounded)",,,151,0
+400,pop_urb_nat2029,"UN WUP 2025 F14 - Urban, 2029 (people)",People,"UN DESA WUP 2025 F14, Urban, CL (thousands x 1,000, rounded)",,,151,0
+401,pop_urb_nat2030,"UN WUP 2025 F14 - Urban, 2030 (people)",People,"UN DESA WUP 2025 F14, Urban, CM (thousands x 1,000, rounded)",,,151,0
+402,pop_urb_nat2031,"UN WUP 2025 F14 - Urban, 2031 (people)",People,"UN DESA WUP 2025 F14, Urban, CN (thousands x 1,000, rounded)",,,151,0
+403,pop_urb_nat2032,"UN WUP 2025 F14 - Urban, 2032 (people)",People,"UN DESA WUP 2025 F14, Urban, CO (thousands x 1,000, rounded)",,,151,0
+404,pop_urb_nat2033,"UN WUP 2025 F14 - Urban, 2033 (people)",People,"UN DESA WUP 2025 F14, Urban, CP (thousands x 1,000, rounded)",,,151,0
+405,pop_urb_nat2034,"UN WUP 2025 F14 - Urban, 2034 (people)",People,"UN DESA WUP 2025 F14, Urban, CQ (thousands x 1,000, rounded)",,,151,0
+406,pop_urb_nat2035,"UN WUP 2025 F14 - Urban, 2035 (people)",People,"UN DESA WUP 2025 F14, Urban, CR (thousands x 1,000, rounded)",,,151,0
+407,pop_urb_nat2036,"UN WUP 2025 F14 - Urban, 2036 (people)",People,"UN DESA WUP 2025 F14, Urban, CS (thousands x 1,000, rounded)",,,151,0
+408,pop_urb_nat2037,"UN WUP 2025 F14 - Urban, 2037 (people)",People,"UN DESA WUP 2025 F14, Urban, CT (thousands x 1,000, rounded)",,,151,0
+409,pop_urb_nat2038,"UN WUP 2025 F14 - Urban, 2038 (people)",People,"UN DESA WUP 2025 F14, Urban, CU (thousands x 1,000, rounded)",,,151,0
+410,pop_urb_nat2039,"UN WUP 2025 F14 - Urban, 2039 (people)",People,"UN DESA WUP 2025 F14, Urban, CV (thousands x 1,000, rounded)",,,151,0
+411,pop_urb_nat2040,"UN WUP 2025 F14 - Urban, 2040 (people)",People,"UN DESA WUP 2025 F14, Urban, CW (thousands x 1,000, rounded)",,,151,0
+412,pop_urb_nat2041,"UN WUP 2025 F14 - Urban, 2041 (people)",People,"UN DESA WUP 2025 F14, Urban, CX (thousands x 1,000, rounded)",,,151,0
+413,pop_urb_nat2042,"UN WUP 2025 F14 - Urban, 2042 (people)",People,"UN DESA WUP 2025 F14, Urban, CY (thousands x 1,000, rounded)",,,151,0
+414,pop_urb_nat2043,"UN WUP 2025 F14 - Urban, 2043 (people)",People,"UN DESA WUP 2025 F14, Urban, CZ (thousands x 1,000, rounded)",,,151,0
+415,pop_urb_nat2044,"UN WUP 2025 F14 - Urban, 2044 (people)",People,"UN DESA WUP 2025 F14, Urban, DA (thousands x 1,000, rounded)",,,151,0
+416,pop_urb_nat2045,"UN WUP 2025 F14 - Urban, 2045 (people)",People,"UN DESA WUP 2025 F14, Urban, DB (thousands x 1,000, rounded)",,,151,0
+417,pop_urb_nat2046,"UN WUP 2025 F14 - Urban, 2046 (people)",People,"UN DESA WUP 2025 F14, Urban, DC (thousands x 1,000, rounded)",,,151,0
+418,pop_urb_nat2047,"UN WUP 2025 F14 - Urban, 2047 (people)",People,"UN DESA WUP 2025 F14, Urban, DD (thousands x 1,000, rounded)",,,151,0
+419,pop_urb_nat2048,"UN WUP 2025 F14 - Urban, 2048 (people)",People,"UN DESA WUP 2025 F14, Urban, DE (thousands x 1,000, rounded)",,,151,0
+420,pop_urb_nat2049,"UN WUP 2025 F14 - Urban, 2049 (people)",People,"UN DESA WUP 2025 F14, Urban, DF (thousands x 1,000, rounded)",,,151,0
+421,pop_urb_nat2050,"UN WUP 2025 F14 - Urban, 2050 (people)",People,"UN DESA WUP 2025 F14, Urban, DG (thousands x 1,000, rounded)",,,151,0
+422,sample_population,Both UN definitions complete for all 27 mid-years,Indicator,"F01 and F14, 2024-2050",,"0 = No, 1 = Yes",151,0
+423,sample_req_raw,On the December 8 cost input roster,Indicator,Cost Algorithms B6:B136,,"0 = No, 1 = Yes. Copy of the December cost roster. Includes CRI and PRK.",151,0
+424,sample_req_main,Included by both December 8 reporting flags,Indicator,S3_Country N and AA,,"0 = No, 1 = Yes. Excludes CRI only from the cost roster.",151,0
+425,sample_req_main_gdp,Reported cost roster with positive project GDP in 2025,Indicator,sample_req_main and positive gdp2025_usd,,"0 = No, 1 = Yes. Excludes PRK from the reporting roster because GDP is missing.",151,0
+426,sample_gap_main,Reported cost roster with project GDP and WSS spending,Indicator,sample_req_main_gdp and sample_spending,,"0 = No, 1 = Yes. Use this joint sample in later comparisons. Includes GNB and excludes CRI.",151,0
+427,pop_guy_diff,Guy F01 inputs differ from UN (missing outside cost roster),Indicator,UN Pop 2025 and official F01,,"0 = No, 1 = Yes. Blank outside the raw roster. BLR has five shifted values and one blank.",131,20

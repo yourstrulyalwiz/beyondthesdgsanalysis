@@ -1,6 +1,6 @@
 # Beyond the SDGs
 
-The project rebuilds the 2025 baseline, projects real GDP to 2050 and calculates equivalent annual water and WSS spending. All three country datasets retain **one row per economy**. [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) covers GDP growth and all 110 region, income and period combinations. [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) covers annualization, a worked example and both samples.
+The project combines 2025 spending, annual GDP projections, equivalent annual water and WSS spending and UN population in one [consolidated master](03_intermediate/04_master_population.dta). Each country file has one row per ISO3. See [Brief 02](05_documentation/Brief_02_GDP_Projections.pdf) for GDP, [Brief 03](05_documentation/Brief_03_Annualized_Spending.pdf) for spending and [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) for population and reporting samples.
 
 ## Phase 1. Water and sanitation spending in 2025
 
@@ -10,10 +10,10 @@ The output is [country_master.dta](03_intermediate/country_master.dta). See the 
 
 ## Run the project
 
-1. Extract the full folder. Keep the two input files in `01_raw`.
+1. Extract the full folder. Keep all four files in `01_raw` and the original `Global WASH Cost Estimates, 08Dec2026.xlsx` at the repository root.
 2. Open `Beyond_SDGs.stpr` in Stata to browse the project. Set the working directory to the folder containing `master.do`.
 3. Run `do master.do` in Stata 16 or later. The scripts use built-in commands.
-4. Check `06_logs/stage1.log`, `06_logs/stage2.log` and `06_logs/stage3.log`. After saving your work, use `use "03_intermediate/03_annualized_spending.dta", clear` to open the Phase 3 results.
+4. Check `06_logs/stage1.log`, `06_logs/stage2.log`, `06_logs/stage3.log` and `06_logs/stage4.log`. After saving your work, use `use "03_intermediate/04_master_population.dta", clear` to open the Phase 4 master.
 
 You can also run the master from another working directory. Supply the folder containing the master as the argument, for example `do "D:/Beyond_SDGs/master.do" "D:/Beyond_SDGs"`.
 
@@ -21,14 +21,15 @@ You can also run the master from another working directory. Supply the folder co
 
 | Order | Script | Role |
 |---|---|---|
-| Start | [master.do](master.do) | Checks paths, runs all three phases, maintains separate logs and restores the previously open dataset. |
+| Start | [master.do](master.do) | Checks paths, runs all four phases, maintains separate logs and restores the previously open dataset. |
 | 1A | [01a_merge_inputs.do](02_dofiles/01a_merge_inputs.do) | Selects the 18 spending shares and supporting fields. Reads the master classifications and GDP. Checks each ISO3 and joins the two sources one to one. |
 | 1B | [01b_rebuild_levels.do](02_dofiles/01b_rebuild_levels.do) | Rebuilds all 18 dollar amounts, derives sample membership and labels the retained variables. |
 | 1C | [01c_validate_baseline.do](02_dofiles/01c_validate_baseline.do) | Tests coverage, source codes, missing values, zeros, conversion to dollars, bounds and the identity between total and component spending. |
 | 2 | [02_gdp_projections.do](02_dofiles/02_gdp_projections.do) | Constructs original CAGRs and peer averages, fills missing annual growth, chains real GDP and writes the wide files, audit and sensitivity results. |
 | 3 | [03_annualize_spending.do](02_dofiles/03_annualize_spending.do) | Matches the baseline shares to annual GDP, calculates equivalent annual GDP and spending, checks against annual cash flows and exports sample totals. |
+| 4 | [04_consolidate_population.do](02_dofiles/04_consolidate_population.do) | Merges all earlier country fields, the two UN definitions and revised eligibility flags. Checks the December costing workbook. |
 
-Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
+Run the master for a complete rebuild. Scripts 1A–1C share data in memory. The master saves the baseline after those checks pass. Phase 2 reads that file and the original workbook. Phase 3 reads the saved country files from Phases 1 and 2. Phase 4 reads the three earlier country outputs, UN workbooks and both December rosters. Each phase checks its own results before writing its analytical files. The scripts replace the generated data, CSV files and logs on rerun. The raw inputs and written documentation remain unchanged.
 
 ## Phase 1 input decisions
 
@@ -70,7 +71,7 @@ These are 2025 sums across the spending sample, rounded for display. They use al
 | `sample_requirements_gdp` | 130 | The country appears on that roster and has positive GDP in 2025. |
 | `sample_water` | 132 | All three water total spending amounts are available. |
 | `sample_spending` | 132 | All three WSS total spending amounts are available. |
-| `sample_gap` | 112 | Both the requirements-with-GDP and WSS conditions hold. This is a provisional overlap pending review of the cost estimates. |
+| `sample_gap` | 112 | Original overlap of the requirements-with-GDP and WSS samples. Phase 4 retains this historical flag and adds `sample_gap_main` for the revised comparison. |
 
 Guinea-Bissau belongs to the overlap. Greece has spending estimates and falls outside the requirements roster. The 19 economies without dashboard records remain in the file with missing spending values. Their absence from the dashboard does not imply zero spending.
 
@@ -118,7 +119,7 @@ The packaged Phase 2 datasets and tables were computed in Python from the origin
 
 To check the saved data, run `python tests/check_release.py` with Python 3.10 or later, NumPy and pandas. The check independently reads the raw workbook cells and dashboard, rebuilds the growth and spending calculations, and compares the Stata and CSV files. It is optional for Stata users. On a future source update, review the row range, eligibility labels and release counts before updating the documentation and checks.
 
-The two original repository-root files remain available. The Phase 1 dashboard copy under `01_raw` matches the original dashboard byte for byte. The costing workbook at the root provides a reference for the discount convention. None of the three scripts reads GDP or costs from that workbook.
+The two original repository-root files remain available. The Phase 1 dashboard copy under `01_raw` matches the original dashboard byte for byte. The costing workbook at the root provides a reference for the discount convention. Phase 4 uses it for population and eligibility checks only. All GDP and spending amounts come from Phases 1–3.
 
 ## Phase 3. Equivalent annual spending
 
@@ -161,10 +162,76 @@ All `eaa_` fields in the dataset and CSV are constant 2025 US dollars per year. 
 | WSS, 112 joint economies | 151.71 | 175.12 | 193.58 |
 | WSS as a share of GDP, 112 joint economies | 0.336% | 0.333% | 0.328% |
 
-WSS is part of water. The 112 joint economies belong to the 132-economy sample. Keep these overlapping totals separate. `sample_gap` identifies a provisional set for later comparison with requirements. Phase 3 calculates spending only. Future gap estimates will require annualizing the requirements over the same periods on matched coverage, then subtracting equivalent annual spending.
+WSS is part of water. The 112 joint economies belong to the 132-economy sample. Keep these overlapping totals separate. `sample_gap` reproduces the provisional Phase 3 table. Future gap estimates should use `sample_gap_main` for the 111 matched economies, annualize requirements over the same periods and subtract equivalent annual spending on that same sample.
 
 ### Release checks
 
 The 151 rows include 150 with complete GDP and 132 with spending. Six economies in the spending sample and five in the joint sample use at least one substituted growth rate. Afghanistan and Syria keep their single-peer flags. DPR Korea retains missing GDP. Spending is missing for all 19 economies without dashboard records, including DPR Korea.
 
 Python and pandas produced the packaged data from the two verified country files. The independent [release test](tests/check_release.py) reconstructed annual spending and used the closed-form annuity factor. All 7,128 populated spending amounts agreed within one cent. The checks verified 450 GDP amounts, 234 true spending zeros, 1,026 missing spending entries, both sets of sample totals, ordered bounds and the capital-plus-recurrent identity. The [test record](06_logs/release_checks.txt) documents this run. Native Stata execution remains unverified.
+
+## Phase 4. Population and the consolidated country master
+
+The [wide Stata file](03_intermediate/04_master_population.dta) contains 151 unique ISO3 codes and 427 fields. It joins the three preceding country datasets and retains all 286 distinct earlier fields once, including ISO3. There are 135 annual population fields and six new indicators. The [dictionary](05_documentation/04_master_population_dictionary.csv) describes each field. [Brief 04](05_documentation/Brief_04_Population_Projections.pdf) explains the sources, country selection and checks.
+
+### Rebuild and inspect
+
+Run `do master.do` from the repository root. If the three earlier country files already exist, Phase 4 also runs independently.
+
+```stata
+do 02_dofiles/04_consolidate_population.do
+use "03_intermediate/04_master_population.dta", clear
+isid iso3
+tabulate sample_req_main sample_spending
+count if sample_gap_main == 1
+list iso3 pop_wdi2025 pop2025 pop_urb2050 sample_req_main sample_gap_main ///
+    if inlist(iso3,"BLR","CRI","GNB","PRK"), noobs
+```
+
+The master run writes `06_logs/stage4.log`. The standalone do-file replaces data in memory. The merge checks all shared fields and stops if a source would add a country, fill a missing value in an earlier field or introduce conflicting information. Only generated Phase 4 data and the two audits are replaced by the standalone run.
+
+### Population sources
+
+United Nations, Department of Economic and Social Affairs, Population Division (2025). [World Urbanization Prospects, 2025 Revision, Online Edition](https://population.un.org/wup/downloads). Copyright © 2025 United Nations. [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). The original workbooks are preserved. The project selects 151 economies and 27 years, converts thousands to whole people and uses the following fields.
+
+| Source | Area and coverage | Phase 4 field |
+|---|---|---|
+| [F01](01_raw/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx) · [UN download](https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx) | International definition. Total, Rural, Cities and Towns | `popYYYY`, `pop_rurYYYY`, `pop_urbYYYY` |
+| [F14](01_raw/WUP2025-F14-National-Definitions_Pop_by_category.xlsx) · [UN download](https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F14-National-Definitions_Pop_by_category.xlsx) | National definitions. Rural and Urban for sensitivity analysis. Total used for verification | `pop_rur_natYYYY`, `pop_urb_natYYYY` |
+| [Dashboard](01_raw/dashboard_country.dta) · [WDI population](https://data.worldbank.org/indicator/SP.POP.TOTL) | 132 observations in 2025, carried through from Phase 1 | `pop_wdi2025` |
+
+**The name `pop2025` changes meaning at Phase 4.** The original `country_master.dta` still uses that name for dashboard WDI population. In Phase 4 the old values move intact to `pop_wdi2025`. The name `pop2025` now belongs to the annual UN total series. This avoids mixing a 2025 WDI base with UN projections. All earlier spending amounts and the 19 missing WDI values are preserved.
+
+Use the calendar year for `YYYY`, from 2024 to 2050. The UN sheets use column E for the three-letter code and columns CG–DG for the 27 annual levels. Each source value is multiplied by 1,000 and rounded to a whole person. No country needs population imputation. Both area pairs sum to the single total for all 4,077 country-years. Never add the two scenarios. The data include the annual UN observations themselves. Guy's cost replication will separately follow his six benchmarks and interpolation convention.
+
+### Eligibility
+
+| Variable | Economies | Interpretation |
+|---|---:|---|
+| `sample_population` | 151 | Complete UN records for every year under both definitions |
+| `sample_req_raw` | 131 | Raw cost workbook roster, checked against the original `sample_requirements_roster` |
+| `sample_req_main` | 130 | Both `S3_Country` report flags select this economy |
+| `sample_req_main_gdp` | 129 | Reporting sample with positive project GDP |
+| `sample_spending` | 132 | WSS estimates in the dashboard, unchanged from Phase 1 |
+| `sample_gap_main` | 111 | Reporting sample with positive project GDP and WSS spending |
+| `pop_guy_diff` | 1 flagged | Belarus. The indicator is 0 for 130 other raw inputs and missing for the 20 outside the cost roster |
+
+The original `sample_requirements_gdp` (130) drops DPR Korea from the raw input roster. The revised `sample_req_main` (also 130) drops Costa Rica and keeps DPR Korea. Use the appropriate flag even when counts coincide. The original `sample_gap` (112) remains available for reproducing Brief 03.
+
+The [sample reconciliation](04_outputs/04_sample_reconciliation.csv) compares columns L, M and R of the Countries sheet with the original and revised Stata flags. `joint_change` compares the December 6 Excel sample with `sample_gap_main`. Guinea-Bissau enters through the dashboard, Costa Rica leaves under the December 8 reporting rules and the other 110 joint members remain. The revised partition contains 111 matched, 19 cost-only and 21 spending-only economies.
+
+### Benchmark checks and exceptions
+
+The [8 December workbook](Global%20WASH%20Cost%20Estimates%2C%2008Dec2026.xlsx) supplies roster checks and comparison values only. `Cost Algorithms` column B gives the ISO3 codes for rows 6–136. Check each name against rows 2–132 of both UN tabs before attaching codes, and require identical inclusion flags in `S3_Country` N and AA. `UN Pop 2025` corresponds to F01. The tab named `UN Pop 2024` matches F14 from the 2025 release.
+
+Compare 2024, 2030, 2035, 2040, 2045 and 2050 in both areas. All 1,572 F14 checks and 1,566 of 1,572 F01 checks pass. In `UN Pop 2025` H10–M10 and `Cost Algorithms` R14–W14, the first five Belarus urban cells contain the next benchmark's value and 2050 is empty. The master takes the entire series directly from F01. The six correct values in people are 6,779,290, 6,655,613, 6,518,529, 6,404,049, 6,232,787 and 6,083,446. Neither original workbook is edited.
+
+The [validation CSV](04_outputs/04_population_validation.csv) reports `years_verified`, both benchmark match counts out of 12 and original and official urban pairs. Missing Guy values mean absent input, including 2050 for Belarus. `wdi_minus_un` is the dashboard count less the F01 total. `wdi_diff_pct` expresses the difference as a percentage of F01. `wdi_ge_1pct` identifies absolute differences of at least 1%, affecting 22 dashboard economies and 12 joint members. No eligibility flag depends on that diagnostic.
+
+### Verification and next step
+
+The [optional Python builder](tools/build_phase4.py) reproduces the packaged Phase 4 dataset, audits and dictionary from the earlier releases and source workbooks. Run `python tools/build_phase4.py` from this checkout if needed. The release used Python 3.12, pandas 2.2.3 and NumPy 2.3.5. Stata runs independently. The CSV dictionary and briefs are release documentation.
+
+Run `python tests/check_release.py` for all four phases or `python tests/check_population.py` for Phase 4. The [independent test](tests/check_population.py) verifies file hashes, source cells, prior values, roster changes and saved outputs. The [test record](06_logs/release_checks.txt) documents the packaged files. A native Stata run remains unverified. When updating a source, review the release hashes, worksheet layout, years, country lists and known exceptions before revising the checks.
+
+Phase 5 will annualize spending requirements. Phase 4 leaves all new financial calculations, per capita figures and spending gaps for subsequent work.

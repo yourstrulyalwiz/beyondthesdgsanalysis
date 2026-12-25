@@ -1,0 +1,152 @@
+iso3,countryname,excel_req,excel_spending,excel_joint,sample_requirements_roster,sample_requirements_gdp,sample_spending,sample_gap,sample_population,sample_req_raw,sample_req_main,sample_req_main_gdp,sample_gap_main,coverage,joint_change
+AFG,Afghanistan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+AGO,Angola,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ALB,Albania,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ARG,Argentina,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ARM,Armenia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+AZE,Azerbaijan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BDI,Burundi,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BEN,Benin,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BFA,Burkina Faso,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BGD,Bangladesh,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BGR,Bulgaria,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+BHR,Bahrain,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+BHS,"Bahamas, The",0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+BIH,Bosnia and Herzegovina,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BLR,Belarus,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+BLZ,Belize,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BOL,Bolivia (Plurinational State of),1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BRA,Brazil,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BTN,Bhutan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+BWA,Botswana,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+CAF,Central African Republic,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+CHL,Chile,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+CHN,China,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+CIV,Côte d'Ivoire,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+CMR,Cameroon,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+COD,"Congo, Dem. Rep.",1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+COG,"Congo, Rep.",1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+COL,Colombia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+COM,Comoros,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+CPV,Cabo Verde,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+CRI,Costa Rica,1,1,1,1,1,1,1,1,1,0,0,0,Spending only,Leaves
+CUB,Cuba,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+CZE,Czechia,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+DJI,Djibouti,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+DMA,Dominica,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+DOM,Dominican Republic,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+DZA,Algeria,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ECU,Ecuador,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+EGY,Egypt,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ERI,Eritrea,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+ETH,Ethiopia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+FJI,Fiji,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+FSM,Micronesia (Federated States of),1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+GAB,Gabon,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GEO,Georgia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GHA,Ghana,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GIN,Guinea,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GMB,Gambia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GNB,Guinea-Bissau,1,0,0,1,1,1,1,1,1,1,1,1,Matched,Enters
+GNQ,Equatorial Guinea,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GRC,Greece,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+GRD,Grenada,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GTM,Guatemala,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+GUY,Guyana,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+HND,Honduras,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+HRV,Croatia,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+HTI,Haiti,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+HUN,Hungary,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+IDN,Indonesia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+IND,India,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+IRN,Iran (Islamic Republic of),1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+IRQ,Iraq,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+JAM,Jamaica,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+JOR,Jordan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+KAZ,Kazakhstan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+KEN,Kenya,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+KGZ,Kyrgyzstan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+KHM,Cambodia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+KIR,Kiribati,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+KNA,St. Kitts and Nevis,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+LAO,Lao People's Democratic Republic,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+LBN,Lebanon,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+LBR,Liberia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+LBY,Libya,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+LCA,St. Lucia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+LKA,Sri Lanka,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+LSO,Lesotho,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MAR,Morocco,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MDA,"Moldova, Rep.",1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MDG,Madagascar,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MDV,Maldives,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MEX,Mexico,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MHL,Marshall Islands,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+MKD,North Macedonia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MLI,Mali,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MMR,Myanmar,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MNE,Montenegro,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MNG,Mongolia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MOZ,Mozambique,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MRT,Mauritania,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MUS,Mauritius,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MWI,Malawi,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+MYS,Malaysia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+NAM,Namibia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+NER,Niger,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+NGA,Nigeria,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+NIC,Nicaragua,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+NPL,Nepal,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+OMN,Oman,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+PAK,Pakistan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+PAN,Panama,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+PER,Peru,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+PHL,Philippines,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+PNG,Papua New Guinea,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+POL,Poland,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+PRK,"Korea, Dem. People's Rep.",1,0,0,1,0,0,0,1,1,1,0,0,Cost only,Same
+PRY,Paraguay,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+PSE,West Bank and Gaza,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+ROU,Romania,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+RUS,Russian Federation (CIS),0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+RWA,Rwanda,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SAU,Saudi Arabia,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+SDN,Sudan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SEN,Senegal,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SLB,Solomon Islands,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SLE,Sierra Leone,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SLV,El Salvador,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SOM,Somalia,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+SRB,Serbia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SSD,South Sudan,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+STP,Sao Tome and Principe,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SUR,Suriname,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+SWZ,Eswatini,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+SYC,Seychelles,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+SYR,Syrian Arab Republic,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+TCD,Chad,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TGO,Togo,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+THA,Thailand,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TJK,Tajikistan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TKM,Turkmenistan,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+TLS,Timor-Leste,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TON,Tonga,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+TTO,Trinidad and Tobago,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+TUN,Tunisia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TUR,Türkiye,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TUV,Tuvalu,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+TZA,"Tanzania, Untd Rep.",1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+UGA,Uganda,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+UKR,Ukraine,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+URY,Uruguay,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+UZB,Uzbekistan,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+VCT,St. Vincent and the Grenadines,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+VEN,Venezuela (Bolivarian Republic of),1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+VNM,Viet Nam,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+VUT,Vanuatu,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+WSM,Samoa,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+XKX,Kosovo,0,1,0,0,0,1,0,1,0,0,0,0,Spending only,Same
+YEM,"Yemen, Rep.",1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
+ZAF,South Africa,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ZMB,Zambia,1,1,1,1,1,1,1,1,1,1,1,1,Matched,Same
+ZWE,Zimbabwe,1,0,0,1,1,0,0,1,1,1,1,0,Cost only,Same
